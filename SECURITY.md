@@ -1,21 +1,22 @@
 # Security Policy
 
-## Supported Versions
+## Supported version
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security reports are reviewed for the current Indian Hills Neighborhood
+Association website and the `main` branch of this repository. Historical
+versions may not receive fixes.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a security issue
 
-## Reporting a Vulnerability
+Please report suspected website or repository security vulnerabilities privately
+to [indianhillslawrence@gmail.com](mailto:indianhillslawrence@gmail.com).
+Do not post vulnerability details in a public GitHub issue or pull request.
 
-Use this section to tell people how to report a vulnerability.
+Include a description of the issue, the affected page or component, and steps to
+reproduce it safely. Do not send passwords, access tokens, sensitive personal
+information, or other confidential data. Please avoid accessing others' data,
+disrupting the website, or testing third-party services without permission.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+We will review reports as resources allow and may contact you for clarification.
+Please allow us time to investigate and address the issue before disclosing it
+publicly. This policy does not promise a response or resolution deadline.

@@ -1,5 +1,8 @@
 Website for Indian Hills Neighborhood Association Lawrence, Kansas
 
+Expandable sections open using their summary and close when their expanded text is clicked.
+Links, buttons, embedded content, text selection, and keyboard controls remain available.
+
 ## Website search
 
 Search runs in the browser against the public `search-index.json`. Use a local HTTP server

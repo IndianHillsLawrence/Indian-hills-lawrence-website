@@ -1,6 +1,7 @@
 Website for Indian Hills Neighborhood Association Lawrence, Kansas
 
 Expandable sections open using their summary and close when their expanded text is clicked.
+The neighborhood map stays open until either Close map button is used.
 Links, buttons, embedded content, text selection, and keyboard controls remain available.
 
 ## Board approvals
@@ -52,6 +53,72 @@ GitHub also require an index update and review before publishing.
 ## Events calendar
 
 The homepage `#calendar` section embeds the association's public Google Calendar. To add or change events, edit the calendar in Google Calendar; the website updates automatically. The calendar must stay shared as "Make available to public". To point the site at a different calendar, replace the `src=` calendar ID (URL-encoded, `@` as `%40`) in the `#calendar` section of `index.html`.
+
+## Neighborhood map
+
+The original boundary and address points come from City of Lawrence and Douglas County GIS.
+The eastern extension follows the mapped outlines of Broken Arrow Park and the adjacent
+school grounds, including Native American Student Services; it is approximate, not a survey.
+Those outlines are based on [OpenStreetMap](https://www.openstreetmap.org/copyright) data
+([park](https://www.openstreetmap.org/way/1303396394),
+[school grounds](https://www.openstreetmap.org/way/966552937)), available under the
+[ODbL](https://opendatacommons.org/licenses/odbl/). The original GIS boundary was modified
+to include these sites. The map shows the original boundary as a solid line and
+the added section as a dotted line. Keep the interactive GeoJSON and static SVG boundaries
+in sync.
+The Naismith Valley Park marker is displayed just inside the western boundary rather than
+at its geocoded position. Its two additional City address points are hidden to avoid
+duplicating the park marker. The map key can show all categories or isolate one category.
+Selecting a map point zooms in on it. Public building and
+church addresses appear in the map section and on their corresponding markers; residential
+addresses are not displayed. Public addresses were checked against
+[Billy Mills](https://bmms.usd497.org/parents-and-students/for-parents/community/home),
+[NASS](https://www.usd497.org/parents-and-students/programs-and-services/native-american-student-services),
+[Southside](https://southsidecofc.net/map.php),
+[BridgePointe](https://www.bridgepointecc.org/),
+[Jesus Community](https://jesuscommunitycon.org/contact/), and
+[Calvary](https://calvarylawrence.church/). The association supplied the New Life in Christ
+location.
+
+Bus stops within the boundary or approximately 60 meters of it, and nearby segments of
+routes 5, 7, and 11, come from the [Lawrence Transit GTFS feed](https://lawrencetransit.org/data/)
+updated November 24, 2026 (service period August 2026 through July 2027). The map is a
+snapshot; update its GeoJSON and static SVG together when the feed changes, and use
+[Lawrence Transit](https://lawrencetransit.org/routes/) for current routes and schedules.
+
+Pedestrian features and recorded street speeds in and near the neighborhood are a
+December 10, 2026 snapshot of the City's
+[street and transportation GIS](https://services.arcgis.com/8O9UlSTnqjKptoda/ArcGIS/rest/services/Street_and_Transportation_Viewer/FeatureServer),
+[school route plans](https://services.arcgis.com/8O9UlSTnqjKptoda/ArcGIS/rest/services/Safe_Routes_to_Schools_Plans_Viewer/FeatureServer/0),
+and [crossing guard locations](https://services.arcgis.com/8O9UlSTnqjKptoda/ArcGIS/rest/services/Crossing_Guard_Locations_Viewer/FeatureServer/0).
+Only in-service sidewalks, paths, marked crosswalks and signals, and existing school routes
+are shown; proposed and unbuilt features are excluded. The two school-zone segments are
+approximate community reports, not verified legal boundaries. The City GIS lists the 27th
+and Louisiana crossing as unstaffed, despite a community report of a guard. Guard times
+are estimates using the City's general guidance and 2026–27 Billy Mills school hours.
+Locations, routes, staffing, and limits may change. The
+[school-area traffic control policy](https://www.lawrenceks.gov/City/MPO/School-Area-Traffic-Control-Crossing-Guards)
+distinguishes school zones from reduced speed zones; follow posted signs. Update the
+interactive GeoJSON and static SVG together when the source data changes.
+
+Broken Arrow Park's playgrounds, swings, community garden, baseball fields, and picnic
+shelters, together with the former Broken Arrow Elementary playground and Billy Mills
+field, track, and tennis courts, are shown at approximate OpenStreetMap locations.
+Playground and swing classifications were checked against Esri World Imagery (Esri,
+Vantor, Earthstar Geographics, and the GIS User Community). The volleyball marker is
+approximate, based on a community description; its current status is unconfirmed.
+The City identifies [one shelter as reservable](https://www.lawrenceks.gov/City/PRC/Parks-Outdoors/Southeast/Broken-Arrow-Park).
+The utility marker identifies [Wastewater Pump Station No. 10](https://assets.lawrenceks.gov/pds/planning/Aug14_Item1.pdf)
+at 3055 Louisiana Street.
+
+The Naismith Valley trail and the path toward the [Lawrence Loop](https://www.lawrenceks.gov/City/PRC/Parks-Outdoors/Lawrence-Loop) use OpenStreetMap ways
+13036783, 172714888, 172714883, 931841361, 606783622, 268315813, 268315807, and
+382150799. The Loop access marker is at the Broken Arrow Park entrance; the Loop continues
+south beyond the mapped area. [FLAT's Loop guide](https://flatks.org/lawrence-loop-map-all-routes/)
+identifies Broken Arrow Park as parking for the South Lawrence Trafficway segment.
+The City's [2017 subdivision report](https://assets.lawrenceks.gov/pds/planning/bza/bzaagendaApril2017Full.pdf)
+describes an adjacent extension of Naismith Valley Park and a pedestrian connection from
+the Naismith Creek development.
 
 ## Adding notices
 

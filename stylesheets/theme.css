@@ -186,6 +186,18 @@
   border-radius: 12px;
   background: #34463a;
   color: #f8f2e7;
+  text-decoration: none;
+}
+
+.hero-panel:focus-visible {
+  outline: 3px solid #d9b44a;
+  outline-offset: 3px;
+}
+
+.hero-panel-link {
+  margin-top: 12px;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .hero-panel-kicker,

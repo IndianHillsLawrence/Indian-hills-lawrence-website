@@ -541,7 +541,8 @@
       outline-offset: 4px;
     }
 
-    .close-calendar {
+    .close-calendar,
+    .close-boundary-map {
       min-height: 44px;
       margin-top: 12px;
       padding: 8px 14px;
@@ -555,7 +556,9 @@
     }
 
     .close-calendar:hover,
-    .close-calendar:focus-visible {
+    .close-calendar:focus-visible,
+    .close-boundary-map:hover,
+    .close-boundary-map:focus-visible {
       background: rgba(217, 180, 74, 0.25);
     }
 
@@ -707,6 +710,11 @@
     }
 
     .map-key {
+      box-sizing: border-box;
+      max-width: min(220px, 46vw);
+      max-height: min(390px, 50vh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 9px 11px;
       border: 1px solid rgba(31, 77, 47, 0.25);
       border-radius: 8px;
@@ -729,11 +737,25 @@
       list-style: none;
     }
 
+    .map-key-letters {
+      margin-top: 6px;
+    }
+
     .map-key-item {
       display: flex;
       align-items: center;
-      gap: 7px;
-      white-space: nowrap;
+      gap: 5px;
+    }
+
+    .map-key-item input {
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+    .map-key-item label {
+      cursor: pointer;
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .map-key-item + .map-key-item {
@@ -744,9 +766,33 @@
       flex: 0 0 12px;
       width: 12px;
       height: 12px;
-      border: 1px solid #ffffff;
-      border-radius: 50%;
-      box-shadow: 0 0 0 1px rgba(38, 52, 42, 0.45);
+    }
+
+    .map-key-swatch svg,
+    .address-point-marker svg,
+    .facility-point-marker svg,
+    .amenity-point-marker svg,
+    .bus-stop-marker svg,
+    .safety-point-marker svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-key-line-swatch {
+      height: 0;
+      border-top: 3px dashed;
+    }
+
+    .map-marker-letter {
+      position: absolute;
+      top: 3px;
+      left: 0;
+      width: 100%;
+      color: #fff;
+      font: 700 9px/1 Arial, Helvetica, sans-serif;
+      text-align: center;
+      pointer-events: none;
     }
 
     @media (max-width: 520px) {
@@ -1126,7 +1172,7 @@
             <a class="hero-text-link" href="#survey">Share your ideas <span aria-hidden="true">&rarr;</span></a>
           </div>
         </div>
-        <div class="hero-panel">
+        <a class="hero-panel" href="not-an-hoa.html" aria-label="Learn why Indian Hills is a neighborhood association, not an HOA">
           <span class="hero-panel-kicker">Indian Hills &middot; Lawrence, Kansas</span>
           <p>Not an HOA.<br><em>A neighborhood association.</em></p>
           <svg class="neighborhood-landscape" viewBox="0 0 500 170" aria-hidden="true" focusable="false">
@@ -1157,7 +1203,8 @@
             </g>
           </svg>
           <span class="hero-panel-foot">Proud member of LAN &middot; Established 1974</span>
-        </div>
+          <span class="hero-panel-link">Learn more &rarr;</span>
+        </a>
       </section>
       <section class="content-card meeting-card card-with-neighbor" id="meetings">
         <details class="neighbor-peek neighbor-peek--inset">
@@ -1191,7 +1238,7 @@
           <span>5:30 PM - 6:30 PM</span><br>
           <span>Billy Mills Middle School Cafeteria</span>
           <ul class="meeting-resource-list">
-            <li><a href="bylaws/ihna-proposed-bylaws-draft.html">Read the proposed IHNA bylaws draft (HTML)</a></li>
+            <li><a href="bylaws/ihna-proposed-bylaws-draft.html">Read the proposed IHNA bylaws draft</a></li>
           </ul>
         </div>
         <details class="event-details">
@@ -1201,7 +1248,7 @@
             <span>5:30 PM - 6:30 PM</span><br>
             <span>Billy Mills Middle School Cafeteria</span>
             <ul class="meeting-resource-list">
-              <li><a href="agendas/2026-12-03.html">Read December 3, 2026 meeting agenda (HTML)</a></li>
+              <li><a href="agendas/2026-12-03.html">Read December 3, 2026 meeting agenda</a></li>
             </ul>
           </div>
           <div class="meeting-details">
@@ -1209,9 +1256,9 @@
             <span>5:30 PM - 6:30 PM</span><br>
             <span>Billy Mills Middle School Cafeteria</span>
             <ul class="meeting-resource-list">
-              <li><a href="agendas/2026-11-03.html">Read November 3, 2026 meeting agenda (HTML)</a></li>
+              <li><a href="agendas/2026-11-03.html">Read November 3, 2026 meeting agenda</a></li>
               <li><a href="minutes/2026-11-03.html">Read November 3, 2026 meeting minutes (HTML, approved December 3)</a></li>
-              <li><a href="bylaws/ihna-proposed-bylaws-draft.html">Read the proposed IHNA bylaws draft (HTML)</a></li>
+              <li><a href="bylaws/ihna-proposed-bylaws-draft.html">Read the proposed IHNA bylaws draft</a></li>
             </ul>
           </div>
           <div class="meeting-details">
@@ -1219,7 +1266,7 @@
             <span>5:30 PM - 6:30 PM</span><br>
             <span>Billy Mills Middle School Cafeteria</span>
             <ul class="meeting-resource-list">
-              <li><a href="agendas/2026-10-06.html">Read October 6, 2026 meeting agenda (HTML)</a></li>
+              <li><a href="agendas/2026-10-06.html">Read October 6, 2026 meeting agenda</a></li>
               <li><a href="minutes/2026-10-06.html">Read October 6, 2026 meeting minutes (HTML, approved November 3)</a></li>
             </ul>
           </div>
@@ -1502,10 +1549,6 @@
       <div class="standalone-button" id="land-acknowledgment">
         <a class="button-link" href="land-acknowledgment.html">Land Acknowledgment</a>
       </div>
-      <div class="standalone-button">
-        <a class="button-link" href="not-an-hoa.html">Not an HOA. A Neighborhood Association.</a>
-      </div>
-
       <section class="content-card" id="calendar">
         <details class="calendar-details">
           <summary><h2>Neighborhood Calendar</h2></summary>
@@ -1541,14 +1584,14 @@
         <h2>Neighborhood Survey</h2>
         <p>We want to hear from neighbors about community priorities, concerns, and ideas for improving the Indian Hills neighborhood.</p>
         <p><a class="button-link" href="https://forms.gle/Tnnus8QQrAuistJ39" target="_blank" rel="noopener noreferrer">Take the neighborhood survey</a></p>
-        <p><a href="surveys/neighborhood-survey.html">Read monthly neighborhood survey results (HTML)</a></p>
+        <p><a href="surveys/neighborhood-survey.html">Read monthly neighborhood survey results</a></p>
       </section>
 
       <section class="content-card" id="listserv">
         <h2>Mailing List (ListServ)</h2>
         <p>Receive neighborhood notices, meeting updates, and community announcements from the Indian Hills Neighborhood Association.</p>
         <p>ListServ communications are limited to official Association business, including meeting notices, meeting minutes, neighborhood-specific events, and other Association-related information.</p>
-        <p><a href="policies/email-listserv-2026-11-03.html">Read the IHNA Email and Listserv Policy (HTML)</a></p>
+        <p><a href="policies/email-listserv-2026-11-03.html">Read the IHNA Email and Listserv Policy</a></p>
         <p>
           <a class="button-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf1jhB8aT7YlSWwZ2YY4vqrOhVYoWbbRek1bxTcdxTz_sDBdg/viewform" target="_blank" rel="noopener noreferrer">Join the mailing list</a>
         </p>
@@ -1579,20 +1622,38 @@
           <p>Celebrating what makes Indian Hills home.</p>
         </details>
         <h2>Neighborhood Boundaries</h2>
-        <p>Louisiana St. (east), W. 31st St. (south), Naismith Valley Park (west), and W. 24th &amp; W. 25th St. (north).</p>
-        <details class="event-details">
+        <p>Louisiana St. and the adjacent Broken Arrow Park and school grounds (east), W. 31st St. (south), Naismith Valley Park (west), and W. 24th &amp; W. 25th St. (north).</p>
+        <p>The former Broken Arrow Elementary building now houses Native American Student Services (NASS).</p>
+        <details class="event-details" data-close-button-only>
           <summary>View the neighborhood boundaries map</summary>
-          <div id="neighborhood-boundary-map" class="boundary-interactive-map" role="region" aria-label="Interactive Indian Hills neighborhood map with color-coded address points and named schools and parks" aria-describedby="boundary-map-help">
+          <button class="close-boundary-map" type="button" hidden>Close map</button>
+          <div id="neighborhood-boundary-map" class="boundary-interactive-map" role="region" aria-label="Interactive Indian Hills neighborhood map with neighborhood sites, transit, and pedestrian safety features" aria-describedby="boundary-map-help">
             <p>Loading the interactive map&hellip;</p>
           </div>
           <noscript>
             <p>The interactive map needs JavaScript. Here is the static map instead.</p>
-            <img class="boundary-map" src="images/indian-hills-boundaries.svg" alt="Indian Hills neighborhood boundary with color-coded address points and named school and park markers">
+            <img class="boundary-map" src="images/indian-hills-boundaries.svg" alt="Indian Hills neighborhood boundary with sites, transit, and pedestrian safety features">
           </noscript>
-          <p id="boundary-map-help">Use the +/− controls, scroll wheel, or pinch to zoom. Drag to pan; street names appear as you zoom in. Address points are not building footprints; named school and park sites are also shown.</p>
+          <p id="boundary-map-help">Use the map key to show one category or everything. Use the +/− controls, scroll wheel, or pinch to zoom. Select a heart for a close-up. Hearts for listed public sites also show their addresses. Drag to pan; street names appear as you zoom in. No resident names or residential addresses are shown. The <a href="https://www.lawrenceks.gov/City/PRC/Parks-Outdoors/Lawrence-Loop">Lawrence Loop</a> continues south beyond the map.</p>
+          <p>Select a bus stop to see which routes serve it. Stops and route segments are based on Lawrence Transit data updated November 24, 2026. Check <a href="https://lawrencetransit.org/routes/">Lawrence Transit routes and schedules</a> for current service.</p>
+          <p>Pedestrian and speed information is a City GIS snapshot from December 10, 2026 and may be incomplete or change. The school-zone extent is an approximate community report, not a verified boundary. A school zone does not automatically have a reduced speed limit. Where established, the <a href="https://www.lawrenceks.gov/City/MPO/School-Area-Traffic-Control-Crossing-Guards">City's policy</a> generally sets a 20 mph reduced limit for 45 minutes before school and 30 minutes after dismissal, unless otherwise specified. Follow posted signs and check conditions. Select a street in the speed-limit view to see its recorded limit.</p>
+          <p>A guard is reported at 27th and Louisiana. Based on the City's general guidance and <a href="https://resources.finalsite.net/images/v1782767628/usd497org/yp0ngehznbmluz8wvgqr/LPS_2026-27_School_Hours.pdf">2026&ndash;27 Billy Mills school hours</a>, estimated coverage is 7:30&ndash;8:00 a.m. on school days, 3:11&ndash;3:41 p.m. Monday, Tuesday, Thursday and Friday, and 1:40&ndash;2:10 p.m. Wednesday. On half days, estimated afternoon coverage is 11:30 a.m.&ndash;noon. The City's GIS lists this location as unstaffed, so verify current staffing and times with the City; absences and schedule changes occur. See the <a href="https://www.lawrenceks.gov/City/MPO/School-Area-Traffic-Control-Crossing-Guards">City's crossing guard information</a>.</p>
+          <p>Interested in becoming a crossing guard? <a href="https://jobs.dayforcehcm.com/en-US/cityoflawrence/CANDIDATEPORTAL">Search and apply for City job openings</a> when a position is available.</p>
+          <p>See <a href="https://ldchealth.org/266/Be-Active-Safe-Routes">Safe Routes to School information</a>, the <a href="https://ldchealth.org/DocumentCenter/View/7423/Billy-Mills-Middle-School-Encouragement-Map-26-27">Billy Mills school route map</a>, and <a href="https://www.keepkidsalivedrive25.org/">Keep Kids Alive Drive 25</a>.</p>
+          <p>The volleyball location is approximate and its current status is unconfirmed. School facilities are on school grounds; access may be restricted.</p>
+          <p><a href="https://www.lawrenceks.gov/City/PRC/Rentals-Reservations/Park-Shelter-and-Gazebo-Reservations">Reserve a Broken Arrow Park shelter</a>.</p>
+          <h3>Public building and church addresses</h3>
+          <ul id="public-site-addresses">
+            <li id="site-billy-mills"><strong>Billy Mills Middle School</strong> &mdash; <span>2734 Louisiana St., Lawrence, KS 66046</span></li>
+            <li id="site-nass"><strong>Native American Student Services (former Broken Arrow Elementary)</strong> &mdash; <span>2704 Louisiana St., Lawrence, KS 66046</span></li>
+            <li id="site-southside"><strong>Southside Church of Christ</strong> &mdash; <span>1105 W. 25th St., Lawrence, KS 66046</span></li>
+            <li id="site-bridgepointe"><strong>BridgePointe Community Church, Jesus Community Church of the Nazarene, and New Life in Christ</strong> &mdash; <span>601 W. 29th Terrace, Lawrence, KS 66046</span></li>
+            <li id="site-calvary"><strong>Calvary Lawrence</strong> &mdash; <span>606 W. 29th Terrace, Lawrence, KS 66046</span></li>
+            <li id="site-pump-station"><strong>City of Lawrence Wastewater Pump Station No. 10</strong> &mdash; <span>3055 Louisiana St., Lawrence, KS 66046</span></li>
+          </ul>
           <p><a href="images/indian-hills-boundaries.svg" target="_blank" rel="noopener noreferrer">Open the static map image</a></p>
+          <button class="close-boundary-map" type="button" hidden>Close map</button>
         </details>
-        <p>No resident names or property addresses are shown.</p>
       </section>
 
       <section class="content-card" id="archive">
@@ -1637,7 +1698,7 @@
         <a href="https://lawrenceneighborhoods.wordpress.com/" target="_blank" rel="noopener noreferrer" aria-label="Lawrence Association of Neighborhoods website (opens in a new tab)">
           <img class="footer-link-icon footer-link-icon--lan" src="images/icons/lan.png" alt="">
         </a>
-        <a class="footer-policy-link" href="policies/email-listserv-2026-11-03.html">IHNA Email and Listserv Policy (HTML)</a>
+        <a class="footer-policy-link" href="policies/email-listserv-2026-11-03.html">IHNA Email and Listserv Policy</a>
         <nav class="footer-policy-nav" aria-label="Website policies">
           <a class="footer-policy-link" href="board-approval.html">Board Member Login</a>
           <a class="footer-policy-link" href="privacy-policy.html">Privacy Policy</a>

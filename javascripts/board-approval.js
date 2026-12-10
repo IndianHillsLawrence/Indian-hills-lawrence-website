@@ -20,6 +20,7 @@ const approvalState = document.getElementById('approvalState');
 const approvalList = document.getElementById('approvalList');
 const emptyApprovals = document.getElementById('emptyApprovals');
 let authorizedUser = null;
+let authorizedMember = null;
 
 function showMessage(text, isError = false) {
   message.textContent = text;
@@ -29,6 +30,7 @@ function showMessage(text, isError = false) {
 
 function resetBoard() {
   authorizedUser = null;
+  authorizedMember = null;
   boardArea.hidden = true;
   approveButton.disabled = true;
   approvalList.replaceChildren();
@@ -36,19 +38,19 @@ function resetBoard() {
   emptyApprovals.hidden = true;
 }
 
-async function loadApprovals(user) {
+async function loadApprovals(user, member) {
   const snapshot = await getDocsFromServer(approvals);
-  if (auth.currentUser !== user || authorizedUser !== user) return;
+  if (auth.currentUser !== user || authorizedUser !== user || authorizedMember !== member) return;
   const entries = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
   entries.sort((a, b) => b.approvedAt.toMillis() - a.approvedAt.toMillis());
   approvalList.replaceChildren();
   for (const entry of entries) {
     const item = document.createElement('li');
-    item.textContent = `${entry.email} — ${entry.approvedAt.toDate().toLocaleString()}`;
+    item.textContent = `${entry.firstName} ${entry.lastName} — ${entry.email} — ${entry.approvedAt.toDate().toLocaleString()}`;
     approvalList.appendChild(item);
   }
   emptyApprovals.hidden = entries.length !== 0;
-  const ownApproval = entries.find(entry => entry.id === user.uid);
+  const ownApproval = entries.find(entry => entry.id === member.memberId);
   approvalState.textContent = ownApproval ? 'Your approval has been recorded.' : 'You have not yet approved this version.';
   approveButton.disabled = Boolean(ownApproval);
 }
@@ -62,7 +64,6 @@ onAuthStateChanged(auth, async user => {
     signInButton.disabled = false;
     return;
   }
-  document.getElementById('userEmail').textContent = user.email || '';
   boardArea.hidden = false;
   approveButton.hidden = true;
   showMessage('Checking board access...');
@@ -71,15 +72,31 @@ onAuthStateChanged(auth, async user => {
     const membership = await getDocFromServer(doc(db, 'boardMembers', user.email));
     if (auth.currentUser !== user) return;
     if (!membership.exists()) throw new Error('This account is not authorized. Contact the association to request board access.');
+    const member = membership.data();
+    if (
+      member.role !== 'board'
+      || typeof member.memberId !== 'string'
+      || !member.memberId.trim()
+      || typeof member.firstName !== 'string'
+      || !member.firstName.trim()
+      || typeof member.lastName !== 'string'
+      || !member.lastName.trim()
+    ) {
+      throw new Error('This board member record is incomplete. Contact the association to update your access.');
+    }
+    document.getElementById('userEmail').textContent = `${member.firstName} ${member.lastName} (${user.email})`;
     authorizedUser = user;
-    await loadApprovals(user);
+    authorizedMember = member;
+    await loadApprovals(user, member);
     if (auth.currentUser !== user) return;
     approveButton.hidden = false;
     showMessage('');
   } catch (error) {
     if (auth.currentUser !== user) return;
     console.error('Unable to load board approvals:', error);
-    showMessage(error.message === 'This account is not authorized. Contact the association to request board access.' || error.message === 'A verified Google email address is required.'
+    showMessage(error.message === 'This account is not authorized. Contact the association to request board access.'
+      || error.message === 'A verified Google email address is required.'
+      || error.message === 'This board member record is incomplete. Contact the association to update your access.'
       ? error.message
       : 'Unable to verify access or load approvals. Please try again later.', true);
   }
@@ -107,15 +124,22 @@ signOutButton.addEventListener('click', async () => {
 
 approveButton.addEventListener('click', async () => {
   const user = authorizedUser;
-  if (!user || auth.currentUser !== user) {
+  const member = authorizedMember;
+  if (!user || !member || auth.currentUser !== user) {
     showMessage('Please sign in again before recording an approval.', true);
     return;
   }
   approveButton.disabled = true;
   showMessage('Recording your approval...');
   try {
-    await setDoc(doc(approvals, user.uid), { email: user.email, approvedAt: serverTimestamp() });
-    await loadApprovals(user);
+    await setDoc(doc(approvals, member.memberId), {
+      memberId: member.memberId,
+      firstName: member.firstName,
+      lastName: member.lastName,
+      email: user.email,
+      approvedAt: serverTimestamp()
+    });
+    await loadApprovals(user, member);
     if (auth.currentUser === user) showMessage('Your approval was recorded.');
   } catch (error) {
     console.error('Unable to record or refresh approval:', error);

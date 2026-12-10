@@ -7,7 +7,14 @@ const vm = require('node:vm');
 const script = fs.readFileSync(path.join(__dirname, '..', 'javascripts', 'board-approval.js'), 'utf8')
   .replace(/^import .*;\r?\n/gm, '');
 
-function setup({ member = true, entries = [], writeError = false } = {}) {
+const boardMember = {
+  role: 'board',
+  memberId: 'board-member-1',
+  firstName: 'Ada',
+  lastName: 'Lovelace'
+};
+
+function setup({ member = boardMember, entries = [], writeError = false } = {}) {
   const elements = {};
   const listeners = {};
   const writes = [];
@@ -27,12 +34,12 @@ function setup({ member = true, entries = [], writeError = false } = {}) {
     console: { error() {} },
     initializeApp: () => ({}), getAuth: () => auth, getFirestore: () => ({}),
     collection: () => ({}), doc: (...args) => args.at(-1),
-    getDocFromServer: async () => ({ exists: () => member }),
+    getDocFromServer: async () => ({ exists: () => Boolean(member), data: () => member }),
     getDocsFromServer: async () => ({ docs: entries.map(entry => ({ id: entry.id, data: () => entry })) }),
     setDoc: async (ref, data) => {
       if (writeError) throw new Error('unavailable');
       writes.push({ ref, data });
-      entries.push({ id: ref, email: data.email, approvedAt: timestamp });
+      entries.push({ id: ref, ...data, approvedAt: timestamp });
     },
     serverTimestamp: () => 'server timestamp',
     onAuthStateChanged: (instance, callback) => { onAuth = callback; },
@@ -49,7 +56,7 @@ const timestamp = { toMillis: () => 1, toDate: () => new Date(0) };
 const user = { uid: 'member-id', email: 'member@example.com', emailVerified: true };
 
 test('only an authorized member can reach the approval button', async () => {
-  const session = setup({ member: false });
+  const session = setup({ member: null });
   await session.changeUser(null);
   assert.equal(session.elements.signIn.disabled, false);
   await session.changeUser(user);
@@ -64,17 +71,40 @@ test('an authorized member can record an approval and see it as recorded', async
   assert.equal(session.elements.approve.disabled, false);
   await session.listeners.approve();
   assert.equal(session.writes.length, 1);
-  assert.equal(session.writes[0].ref, user.uid);
+  assert.equal(session.writes[0].ref, boardMember.memberId);
+  assert.equal(session.writes[0].data.memberId, boardMember.memberId);
+  assert.equal(session.writes[0].data.firstName, boardMember.firstName);
+  assert.equal(session.writes[0].data.lastName, boardMember.lastName);
   assert.equal(session.writes[0].data.email, user.email);
   assert.equal(session.elements.approve.disabled, true);
   assert.match(session.elements.approvalState.textContent, /recorded/);
+  assert.match(session.elements.approvalList.children[0].textContent, /Ada Lovelace/);
   assert.match(session.elements.approvalList.children[0].textContent, /member@example.com/);
 });
 
-test('an existing approval cannot be submitted again and a failed write is not reported as success', async () => {
-  const existing = setup({ entries: [{ id: user.uid, email: user.email, approvedAt: timestamp }] });
-  await existing.changeUser(user);
+test('a second account mapped to the same member cannot submit another approval', async () => {
+  const existing = setup({
+    entries: [{
+      id: boardMember.memberId,
+      ...boardMember,
+      email: user.email,
+      approvedAt: timestamp
+    }]
+  });
+  await existing.changeUser({ ...user, uid: 'alias-account', email: 'alias@example.com' });
   assert.equal(existing.elements.approve.disabled, true);
+  assert.equal(existing.writes.length, 0);
+});
+
+test('an incomplete board member record cannot reach the approval button', async () => {
+  const session = setup({ member: { role: 'board', memberId: 'board-member-1', firstName: 'Ada' } });
+  await session.changeUser(user);
+  assert.equal(session.elements.approve.hidden, true);
+  assert.match(session.elements.message.textContent, /record is incomplete/);
+  assert.equal(session.writes.length, 0);
+});
+
+test('a failed write is not reported as success', async () => {
   const failed = setup({ writeError: true });
   await failed.changeUser(user);
   await failed.listeners.approve();

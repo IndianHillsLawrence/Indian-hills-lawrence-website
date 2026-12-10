@@ -6,19 +6,35 @@ service cloud.firestore {
         && request.auth.token.email_verified == true
         && request.auth.token.firebase.sign_in_provider == 'google.com';
     }
+    function memberPath() {
+      return /databases/$(database)/documents/boardMembers/$(request.auth.token.email);
+    }
     function boardMember() {
       return googleUser()
-        && exists(/databases/$(database)/documents/boardMembers/$(request.auth.token.email));
+        && exists(memberPath())
+        && get(memberPath()).data.role == 'board'
+        && get(memberPath()).data.memberId is string
+        && get(memberPath()).data.memberId.size() > 0
+        && get(memberPath()).data.firstName is string
+        && get(memberPath()).data.firstName.size() > 0
+        && get(memberPath()).data.lastName is string
+        && get(memberPath()).data.lastName.size() > 0;
+    }
+    function memberDocumentId() {
+      return get(memberPath()).data.memberId;
     }
     match /boardMembers/{email} {
       allow get: if googleUser() && request.auth.token.email == email;
     }
-    match /boardApprovals/records-retention-a57343c2/entries/{userId} {
+    match /boardApprovals/records-retention-a57343c2/entries/{memberId} {
       allow read: if boardMember();
       allow create: if boardMember()
-        && request.auth.uid == userId
-        && request.resource.data.keys().hasAll(['email', 'approvedAt'])
-        && request.resource.data.keys().hasOnly(['email', 'approvedAt'])
+        && memberId == memberDocumentId()
+        && request.resource.data.keys().hasAll(['memberId', 'firstName', 'lastName', 'email', 'approvedAt'])
+        && request.resource.data.keys().hasOnly(['memberId', 'firstName', 'lastName', 'email', 'approvedAt'])
+        && request.resource.data.memberId == memberDocumentId()
+        && request.resource.data.firstName == get(memberPath()).data.firstName
+        && request.resource.data.lastName == get(memberPath()).data.lastName
         && request.resource.data.email == request.auth.token.email
         && request.resource.data.approvedAt == request.time;
     }

@@ -35,6 +35,8 @@ function resetBoard() {
   approveButton.disabled = true;
   approvalList.replaceChildren();
   approvalState.textContent = '';
+  document.getElementById('memberStatus').textContent = '';
+  document.getElementById('memberTitle').textContent = '';
   emptyApprovals.hidden = true;
 }
 
@@ -42,11 +44,28 @@ async function loadApprovals(user, member) {
   const snapshot = await getDocsFromServer(approvals);
   if (auth.currentUser !== user || authorizedUser !== user || authorizedMember !== member) return;
   const entries = snapshot.docs.map(item => ({ id: item.id, ...item.data() }));
+  if (entries.some(entry =>
+    typeof entry.firstName !== 'string'
+    || !entry.firstName.trim()
+    || typeof entry.lastName !== 'string'
+    || !entry.lastName.trim()
+    || typeof entry.title !== 'string'
+    || !entry.title.trim()
+    || !['active', 'inactive'].includes(entry.status)
+    || typeof entry.email !== 'string'
+    || !entry.email.trim()
+    || !entry.approvedAt
+    || typeof entry.approvedAt.toMillis !== 'function'
+    || typeof entry.approvedAt.toDate !== 'function'
+  )) {
+    throw new Error('An existing approval record is incomplete. Contact the association to review stored approvals.');
+  }
   entries.sort((a, b) => b.approvedAt.toMillis() - a.approvedAt.toMillis());
   approvalList.replaceChildren();
   for (const entry of entries) {
     const item = document.createElement('li');
-    item.textContent = `${entry.firstName} ${entry.lastName} — ${entry.email} — ${entry.approvedAt.toDate().toLocaleString()}`;
+    const status = entry.status === 'active' ? 'Active' : 'Inactive';
+    item.textContent = `${entry.firstName} ${entry.lastName} — ${entry.title} — ${status} — ${entry.email} — ${entry.approvedAt.toDate().toLocaleString()}`;
     approvalList.appendChild(item);
   }
   emptyApprovals.hidden = entries.length !== 0;
@@ -81,8 +100,16 @@ onAuthStateChanged(auth, async user => {
       || !member.firstName.trim()
       || typeof member.lastName !== 'string'
       || !member.lastName.trim()
+      || typeof member.title !== 'string'
+      || !member.title.trim()
+      || !['active', 'inactive'].includes(member.status)
     ) {
       throw new Error('This board member record is incomplete. Contact the association to update your access.');
+    }
+    document.getElementById('memberStatus').textContent = member.status === 'active' ? 'Active' : 'Inactive';
+    document.getElementById('memberTitle').textContent = member.title;
+    if (member.status !== 'active') {
+      throw new Error('This board membership is inactive. Contact the association to request access.');
     }
     document.getElementById('userEmail').textContent = `${member.firstName} ${member.lastName} (${user.email})`;
     authorizedUser = user;
@@ -96,7 +123,9 @@ onAuthStateChanged(auth, async user => {
     console.error('Unable to load board approvals:', error);
     showMessage(error.message === 'This account is not authorized. Contact the association to request board access.'
       || error.message === 'A verified Google email address is required.'
+      || error.message === 'This board membership is inactive. Contact the association to request access.'
       || error.message === 'This board member record is incomplete. Contact the association to update your access.'
+      || error.message === 'An existing approval record is incomplete. Contact the association to review stored approvals.'
       ? error.message
       : 'Unable to verify access or load approvals. Please try again later.', true);
   }
@@ -136,6 +165,8 @@ approveButton.addEventListener('click', async () => {
       memberId: member.memberId,
       firstName: member.firstName,
       lastName: member.lastName,
+      title: member.title,
+      status: member.status,
       email: user.email,
       approvedAt: serverTimestamp()
     });

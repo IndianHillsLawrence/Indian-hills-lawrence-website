@@ -1,7 +1,7 @@
 (() => {
   const searchPage = new URL("search.html", document.currentScript.src);
   for (const [number, nav] of [...document.querySelectorAll(
-    "nav.desktop-nav, .mobile-menu nav, nav.section-nav:not(.section-nav--footer)"
+    "nav.desktop-nav, .mobile-menu nav, nav.section-nav:not(.section-nav--footer), .header-search"
   )].entries()) {
     const form = document.createElement("form");
     form.className = "site-search-form";

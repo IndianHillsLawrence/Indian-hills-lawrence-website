@@ -12,10 +12,18 @@
     main { max-width: 900px; margin: 2rem auto; padding: 1.5rem; }
     a { color: #1d5a38; }
   </style>
+  <link rel="stylesheet" href="stylesheets/theme.css">
   <script src="site-search.js" defer></script>
 </head>
-<body>
-  <main>
+<body class="page-theme">
+  <div class="legal-wrapper">
+    <header class="legal-header">
+      <a class="page-brand" href="index.html" aria-label="Indian Hills Neighborhood Association home">
+        <span class="page-brand-name">Indian Hills</span>
+        <span class="page-brand-tagline">Neighborhood Association &middot; Lawrence, Kansas</span>
+      </a>
+    </header>
+  <main class="legal-card">
     <a href="./">← Indian Hills home</a>
     <h1>Search the website</h1>
     <form class="site-search-form" role="search">
@@ -28,5 +36,6 @@
     <p id="site-search-status" role="status" aria-live="polite"></p>
     <ul class="site-search-results" id="site-search-results"></ul>
   </main>
+  </div>
 </body>
 </html>

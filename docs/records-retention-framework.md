@@ -58,6 +58,39 @@ framework. Ready for board adoption.
 6. Document approved disposal decisions without recording the sensitive content
    itself. Use a secure disposal method appropriate to each storage location.
 
+### Optional transfer to local archives
+
+For permanent or historically significant records, the association may choose to
+transfer privacy-reviewed materials to a local archival institution after board
+approval. This reduces long-term storage burden while ensuring professional
+preservation and community access. Recommended local archival partners for
+Lawrence, Kansas neighborhood association records:
+
+- **University of Kansas Spencer Research Library, Special Collections**  
+  Accepts community and neighborhood organization records for permanent archival
+  preservation. Materials are cataloged, preserved in climate-controlled storage,
+  and made available for research and public access.
+
+- **Lawrence Public Library, Local History and Genealogy Department**  
+  Collects and preserves materials related to Lawrence history, including
+  neighborhood records, photographs, meeting minutes, and community documents.
+  Materials are organized and accessible to library patrons.
+
+- **Watkins Museum of History**  
+  Preserves Lawrence's local history. Accepts significant community records,
+  photographs, and ephemera for archival collection.
+
+- **City of Lawrence Municipal Records and Archives**  
+  If the city maintains a municipal archive, neighborhood association records may
+  be accepted for permanent preservation as part of the city's community history.
+
+**Process for transfer to local archive:**
+- Board approves transfer of specific record categories
+- Records are privacy-reviewed and sensitive information is removed before transfer
+- Archival institution provides written agreement for preservation and access terms
+- Association retains a copy of significant records for internal reference
+- Steward documents the transfer location and access restrictions
+
 ### Holds and exceptions
 
 Suspend routine deletion when records may be needed for litigation,

@@ -24,14 +24,18 @@ function setup(isCollapsed = true) {
   return (target, defaultPrevented = false) => click({ target, defaultPrevented });
 }
 
+function disclosure(open, closeButtonOnly = false) {
+  return { open, hasAttribute: (name) => name === 'data-close-button-only' && closeButtonOnly };
+}
+
 test('clicking expanded content closes its disclosure', () => {
-  const details = { open: true };
+  const details = disclosure(true);
   setup()(new Element(details));
   assert.equal(details.open, false);
 });
 
 test('controls, selected text, and prevented clicks leave disclosures open', () => {
-  const details = { open: true };
+  const details = disclosure(true);
   setup()(new Element(details, true));
   setup(false)(new Element(details));
   setup()(new Element(details), true);
@@ -39,10 +43,16 @@ test('controls, selected text, and prevented clicks leave disclosures open', () 
 });
 
 test('unrelated clicks do not open closed disclosures', () => {
-  const details = { open: false };
+  const details = disclosure(false);
   const click = setup();
   click(new Element(details));
   click(new Element(null));
   click({});
   assert.equal(details.open, false);
+});
+
+test('disclosures marked for a close button remain open when content is clicked', () => {
+  const details = disclosure(true, true);
+  setup()(new Element(details));
+  assert.equal(details.open, true);
 });

@@ -7,6 +7,13 @@
   var details = mapElement.closest('details');
   var map = null;
   var streetLabels = null;
+  var categoryColors = {
+    home: '#a94f2f',
+    church: '#7651a8',
+    school: '#176b9b',
+    park: '#287a45',
+    other: '#68727d'
+  };
 
   function showError(message, error) {
     if (map) {
@@ -68,6 +75,50 @@
     }
   }
 
+  function addMapKey() {
+    var entries = [
+      { category: 'home', label: 'Homes / residential points' },
+      { category: 'church', label: 'Churches' },
+      { category: 'school', label: 'Schools' },
+      { category: 'park', label: 'Parks' },
+      { category: 'other', label: 'Other / non-residential' }
+    ];
+    var control = L.control({ position: 'topright' });
+
+    control.onAdd = function () {
+      var container = L.DomUtil.create('div', 'map-key leaflet-control');
+      var heading = document.createElement('strong');
+      var list = document.createElement('ul');
+      container.setAttribute('role', 'group');
+      container.setAttribute('aria-label', 'Map key');
+      heading.className = 'map-key-title';
+      heading.textContent = 'Map key';
+      list.className = 'map-key-list';
+      container.appendChild(heading);
+
+      entries.forEach(function (entry) {
+        var item = document.createElement('li');
+        var swatch = document.createElement('span');
+        var label = document.createElement('span');
+        item.className = 'map-key-item';
+        swatch.className = 'map-key-swatch';
+        swatch.setAttribute('aria-hidden', 'true');
+        swatch.style.backgroundColor = categoryColors[entry.category];
+        label.textContent = entry.label;
+        item.appendChild(swatch);
+        item.appendChild(label);
+        list.appendChild(item);
+      });
+
+      container.appendChild(list);
+      L.DomEvent.disableClickPropagation(container);
+      L.DomEvent.disableScrollPropagation(container);
+      return container;
+    };
+
+    control.addTo(map);
+  }
+
   function initializeMap() {
     if (map) {
       map.invalidateSize();
@@ -96,7 +147,9 @@
       attribution: 'Hillshade &copy; Esri, USGS, NOAA'
     }).addTo(map);
     map.attributionControl.addAttribution('Roads, boundary, and address points &copy; City of Lawrence and Douglas County GIS');
+    map.attributionControl.addAttribution('Facility locations geocoded with &copy; OpenStreetMap contributors');
     L.control.scale({ imperial: true, metric: true }).addTo(map);
+    addMapKey();
 
     fetch('data/indian-hills-map.geojson')
       .then(function (response) {
@@ -109,10 +162,12 @@
         var roadsData = featuresOfKind(features, 'street');
         var addressData = featuresOfKind(features, 'address-point');
         var labelsData = featuresOfKind(features, 'street-label');
+        var facilityData = featuresOfKind(features, 'facility-point');
 
         if (!boundaryData.features.length || !roadsData.features.length ||
-            !addressData.features.length || !labelsData.features.length) {
-          throw new Error('Map data is missing boundary, street, street-label, or address-point features.');
+            !addressData.features.length || !labelsData.features.length ||
+            !facilityData.features.length) {
+          throw new Error('Map data is missing boundary, street, street-label, address-point, or facility features.');
         }
 
         var boundaryLayer = L.geoJSON(boundaryData, {
@@ -147,19 +202,62 @@
 
         L.geoJSON(addressData, {
           pointToLayer: function (feature, latlng) {
+            var category = feature.properties && feature.properties.category;
             return L.circleMarker(latlng, {
               radius: 3.5,
               color: '#ffffff',
               weight: 1,
-              fillColor: '#a94f2f',
+              fillColor: categoryColors[category] || categoryColors.other,
               fillOpacity: 0.94,
               className: 'address-point-marker'
             });
           }
         }).addTo(map);
 
+        var facilityLayer = L.geoJSON(facilityData, {
+          pointToLayer: function (feature, latlng) {
+            var category = feature.properties && feature.properties.category;
+            var name = feature.properties && feature.properties.name;
+            return L.circleMarker(latlng, {
+              radius: 6,
+              color: '#ffffff',
+              weight: 2,
+              fillColor: categoryColors[category] || categoryColors.other,
+              fillOpacity: 1,
+              className: 'facility-point-marker',
+              title: name || ''
+            });
+          },
+          onEachFeature: function (feature, layer) {
+            var name = feature.properties && feature.properties.name;
+            if (name) {
+              var direction = 'top';
+              var offset = [0, -5];
+              if (name === 'Native American Student Services') {
+                direction = 'left';
+                offset = [-10, -44];
+              } else if (name === 'Broken Arrow Park') {
+                direction = 'left';
+                offset = [-10, 0];
+              } else if (name === 'Naismith Valley Park') {
+                direction = 'right';
+                offset = [10, 6];
+              }
+              layer.bindTooltip(escapeHtml(name), {
+                permanent: true,
+                direction: direction,
+                className: 'facility-name-label',
+                offset: offset
+              });
+            }
+          }
+        }).addTo(map);
+
         addStreetLabels(labelsData.features);
-        map.fitBounds(boundaryLayer.getBounds(), { padding: [24, 24], maxZoom: 16 });
+        map.fitBounds(
+          L.featureGroup([boundaryLayer, facilityLayer]).getBounds(),
+          { padding: [32, 32], maxZoom: 16 }
+        );
         map.on('zoomend', updateStreetLabels);
         updateStreetLabels();
         map.invalidateSize();

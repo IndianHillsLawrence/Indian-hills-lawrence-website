@@ -11,36 +11,30 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-      - name: Checkout code
+      - name: Checkout code with full history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      - name: Deploy to Heroku
+      - name: Deploy to Heroku via git push
         env:
           HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
           HEROKU_APP_NAME: indian-hills-board-login
-          HEROKU_REGISTRY_URL: registry.heroku.com
-          DOCKER_BUILDKIT: 0
         run: |
-          # Check if variables are set
+          # Check if Heroku API key is set
           if [ -z "$HEROKU_API_KEY" ]; then
             echo "ERROR: HEROKU_API_KEY is empty!"
             exit 1
           fi
           
-          # Set up Docker config for Heroku registry
-          echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin "$HEROKU_REGISTRY_URL"
+          # Add Heroku remote
+          git remote add heroku "https://git.heroku.com/$HEROKU_APP_NAME.git" || git remote set-url heroku "https://git.heroku.com/$HEROKU_APP_NAME.git"
           
-          # Build and tag Docker image - using legacy Docker builder (not buildx)
-          docker build -t "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:${{ github.sha }}" .
-          docker tag "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:${{ github.sha }}" "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"
+          # Set git credentials for Heroku deployment
+          git config user.email "deployment@heroku.com"
+          git config user.name "Heroku Deployment Bot"
           
-          # Push both tags to Heroku registry
-          docker push "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:${{ github.sha }}"
-          docker push "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"
+          # Push to Heroku (this will trigger a build on Heroku's side using the Procfile and buildpacks)
+          git push -f heroku main:main
           
-          # Release new image to Heroku using Heroku API
-          curl -X PATCH "https://api.heroku.com/apps/$HEROKU_APP_NAME/formation" \
-            -H "Content-Type: application/json" \
-            -H "Accept: application/vnd.heroku+json; version=3" \
-            -H "Authorization: Bearer $HEROKU_API_KEY" \
-            -d "{\"updates\":[{\"type\":\"web\",\"docker_image\":\"$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest\"}]}"
+          echo "✅ Deployment to Heroku completed successfully!"

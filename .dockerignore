@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+venv
+node_modules
+*.pyc
+__pycache__
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db

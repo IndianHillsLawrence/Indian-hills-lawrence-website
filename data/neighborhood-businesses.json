@@ -1,0 +1,79 @@
+[
+  {
+    "name": "Apogee Alpha Omega",
+    "category": "School",
+    "website": "https://apogeealphaomega.com/",
+    "phone": "(785) 377-5330",
+    "summary": "Project-based, faith-integrated education with Socratic discussion, fitness, nutrition, and community leadership."
+  },
+  {
+    "name": "Bracciano Pest Control",
+    "category": "Services",
+    "website": "",
+    "phone": "(785) 842-6455",
+    "summary": "Pest-control services."
+  },
+  {
+    "name": "Bulmer Environmental Solutions",
+    "category": "Radon measurement and mitigation",
+    "website": "https://www.bulmerenvironmentalsolutions.com/",
+    "phone": "(785) 979-3082",
+    "summary": "Radon measurement and mitigation."
+  },
+  {
+    "name": "Charley Mattingly Farrier Services",
+    "category": "Services",
+    "website": "",
+    "phone": "(816) 225-9848",
+    "summary": "Farrier and hoof-care services."
+  },
+  {
+    "name": "Complete Window & Remodeling",
+    "category": "General Contractor",
+    "website": "",
+    "phone": "(785) 842-1820",
+    "summary": "Window and remodeling services."
+  },
+  {
+    "name": "Crockettcarpentry",
+    "category": "Carpentry",
+    "website": "",
+    "phone": "(785) 865-2885",
+    "summary": "Carpentry services."
+  },
+  {
+    "name": "Genuine Growth",
+    "category": "Coaching",
+    "website": "https://genuinegrowth.org/",
+    "phone": "",
+    "summary": "Coaching and culture work for healthcare leaders, including Brave Leadership Coaching and Brave Culture Shift Lab."
+  },
+  {
+    "name": "Kaw Valley Decks",
+    "category": "Deck and outdoor construction",
+    "website": "",
+    "phone": "(785) 691-6050",
+    "summary": "Deck construction and repair."
+  },
+  {
+    "name": "Reiff Design",
+    "category": "Graphic design",
+    "website": "https://www.reiffad.com/",
+    "phone": "(785) 841-0121",
+    "summary": "Graphic design and art."
+  },
+  {
+    "name": "S & S Painting",
+    "category": "Painter",
+    "website": "",
+    "phone": "(785) 749-0267",
+    "summary": "Painting services."
+  },
+  {
+    "name": "Wild Blossom Daycare",
+    "category": "Child care agency",
+    "website": "https://wildblossomschoolhouse.net/",
+    "phone": "(785) 817-7273",
+    "summary": "Licensed early-childhood care rooted in rhythm, real-life learning, and child-paced play."
+  }
+]

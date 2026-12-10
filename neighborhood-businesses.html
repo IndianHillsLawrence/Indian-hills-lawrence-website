@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A starting directory of businesses in the Indian Hills neighborhood of Lawrence, Kansas.">
+  <link rel="canonical" href="https://indianhillslawrence.us/neighborhood-businesses.html">
+  <link rel="stylesheet" href="stylesheets/stylesheet.css">
+  <link rel="stylesheet" href="stylesheets/legal-pages.css">
+  <link rel="stylesheet" href="stylesheets/theme.css">
+  <title>Neighborhood Entrepreneurs | Indian Hills Neighborhood Association</title>
+</head>
+<body class="page-theme">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="legal-wrapper">
+    <header class="legal-header">
+      <a class="page-brand" href="index.html" aria-label="Indian Hills Neighborhood Association home">
+        <span class="page-brand-name">Indian Hills</span>
+        <span class="page-brand-tagline">Neighborhood Association &middot; Lawrence, Kansas</span>
+      </a>
+    </header>
+    <main class="legal-card" id="main">
+      <h1>Neighborhood Entrepreneurs</h1>
+      <p>Discover businesses based in Indian Hills. This is a starting list, not a complete directory.</p>
+      <p>Listings are a starting point and may be out of date. A listing is not an endorsement or a guarantee of current information. Home addresses are not included here.</p>
+
+      <div id="neighborhood-business-list">
+        <p>Loading the neighborhood listing&hellip;</p>
+      </div>
+
+      <p>Know another neighborhood business, or need a listing updated or removed? <a href="mailto:indianhillslawrence@gmail.com?subject=Neighborhood%20business%20directory">Email the association</a>.</p>
+    </main>
+    <footer class="legal-footer">
+      <p><a href="index.html">Return to the Indian Hills website</a></p>
+      <p><a href="mailto:indianhillslawrence@gmail.com">indianhillslawrence@gmail.com</a></p>
+    </footer>
+  </div>
+  <script>
+    fetch("data/neighborhood-businesses.json")
+      .then(function (response) {
+        if (!response.ok) throw new Error("Business listings could not be loaded.");
+        return response.json();
+      })
+      .then(function (businesses) {
+        var list = document.getElementById("neighborhood-business-list");
+        if (!list || !Array.isArray(businesses)) throw new Error("Invalid business listings.");
+        list.replaceChildren();
+        list.className = "business-directory-grid";
+        businesses.forEach(function (business) {
+          if (!business.name) return;
+          var card = document.createElement("a");
+          card.className = "business-directory-card";
+          card.href = business.website || (business.phone ? "tel:" + business.phone.replace(/[^0-9+]/g, "") : "mailto:indianhillslawrence@gmail.com?subject=Neighborhood%20business%20information");
+          if (business.website) {
+            card.target = "_blank";
+            card.rel = "noopener noreferrer";
+          }
+          if (business.image) {
+            var image = document.createElement("img");
+            image.className = "business-directory-card-image";
+            image.src = business.image;
+            image.alt = business.name + " official image";
+            image.loading = "lazy";
+            card.appendChild(image);
+          }
+          var heading = document.createElement("h2");
+          heading.textContent = business.name;
+          card.appendChild(heading);
+          var category = document.createElement("p");
+          category.textContent = business.category || "Neighborhood business";
+          card.appendChild(category);
+          var summary = document.createElement("p");
+          summary.className = "business-directory-summary";
+          summary.textContent = business.summary || "Community business or service.";
+          card.appendChild(summary);
+          var contact = document.createElement("p");
+          contact.className = "business-directory-contact";
+          contact.textContent = business.website ? "Visit website" : (business.phone ? "Call " + business.phone : "Ask for contact information");
+          card.appendChild(contact);
+          list.appendChild(card);
+        });
+      })
+      .catch(function (error) {
+        console.error(error);
+        var list = document.getElementById("neighborhood-business-list");
+        if (list) list.textContent = "The business directory could not be loaded. Please try again later.";
+      });
+  </script>
+  <script data-goatcounter="https://indianhillslawrence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

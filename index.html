@@ -692,6 +692,74 @@
       filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
     }
 
+    .facility-point-marker {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+    }
+
+    .facility-name-label {
+      border: 1px solid rgba(31, 77, 47, 0.35);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #26342a;
+      font: 700 11px/1.2 Arial, Helvetica, sans-serif;
+      white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
+    .map-key {
+      padding: 9px 11px;
+      border: 1px solid rgba(31, 77, 47, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      color: #26342a;
+      font: 12px/1.35 Arial, Helvetica, sans-serif;
+    }
+
+    .map-key-title {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--ihna-green);
+      font-size: 13px;
+    }
+
+    .map-key-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .map-key-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .map-key-item + .map-key-item {
+      margin-top: 4px;
+    }
+
+    .map-key-swatch {
+      flex: 0 0 12px;
+      width: 12px;
+      height: 12px;
+      border: 1px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(38, 52, 42, 0.45);
+    }
+
+    @media (max-width: 520px) {
+      .map-key {
+        padding: 7px 8px;
+        font-size: 11px;
+      }
+
+      .facility-name-label {
+        font-size: 10px;
+      }
+    }
+
     .meeting-details {
       margin-top: 12px;
       padding: 18px 20px;
@@ -1523,14 +1591,14 @@
         <p>Louisiana St. (east), W. 31st St. (south), Naismith Valley Park (west), and W. 24th &amp; W. 25th St. (north).</p>
         <details class="event-details">
           <summary>View the neighborhood boundaries map</summary>
-          <div id="neighborhood-boundary-map" class="boundary-interactive-map" role="region" aria-label="Interactive Indian Hills neighborhood map with unnamed address points" aria-describedby="boundary-map-help">
+          <div id="neighborhood-boundary-map" class="boundary-interactive-map" role="region" aria-label="Interactive Indian Hills neighborhood map with color-coded address points and named schools and parks" aria-describedby="boundary-map-help">
             <p>Loading the interactive map&hellip;</p>
           </div>
           <noscript>
             <p>The interactive map needs JavaScript. Here is the static map instead.</p>
-            <img class="boundary-map" src="images/indian-hills-boundaries.svg" alt="Indian Hills neighborhood boundary with unnamed City address-point markers">
+            <img class="boundary-map" src="images/indian-hills-boundaries.svg" alt="Indian Hills neighborhood boundary with color-coded address points and named school and park markers">
           </noscript>
-          <p id="boundary-map-help">Use the +/− controls, scroll wheel, or pinch to zoom. Drag to pan; street names appear as you zoom in.</p>
+          <p id="boundary-map-help">Use the +/− controls, scroll wheel, or pinch to zoom. Drag to pan; street names appear as you zoom in. Address points are not building footprints; named school and park sites are also shown.</p>
           <p><a href="images/indian-hills-boundaries.svg" target="_blank" rel="noopener noreferrer">Open the static map image</a></p>
         </details>
         <p>No resident names or property addresses are shown.</p>

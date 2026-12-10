@@ -19,15 +19,16 @@ jobs:
           HEROKU_APP_NAME: indian-hills-board-login
           HEROKU_REGISTRY_URL: registry.heroku.com
         run: |
-          # Install Heroku CLI
-          curl https://cli-assets.heroku.com/install.sh | sh
-          
           # Login to Heroku container registry
-          echo $HEROKU_API_KEY | docker login --username=_ --password-stdin $HEROKU_REGISTRY_URL
+          echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin "$HEROKU_REGISTRY_URL"
           
           # Build and push Docker image
-          docker build -t $HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest .
-          docker push $HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest
+          docker build -t "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest" .
+          docker push "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"
           
-          # Release the new image
-          /app/.heroku/bin/heroku container:release web -a $HEROKU_APP_NAME --exit-code
+          # Release the new image using Heroku API
+          curl -n -X PATCH "https://api.heroku.com/apps/$HEROKU_APP_NAME/formation" \
+            -H "Content-Type: application/json" \
+            -H "Accept: application/vnd.heroku+json; version=3" \
+            -H "Authorization: Bearer $HEROKU_API_KEY" \
+            -d '{"updates":[{"type":"web","docker_image":"'"$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"'"}]}'

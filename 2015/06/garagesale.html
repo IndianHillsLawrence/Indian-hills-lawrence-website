@@ -36,85 +36,9 @@
 
     <div id="main" role="main">
 
-      <div id="map"></div>
-
       <p>We are hosting a Neighborhood Garage Sale on Friday June 19th and
-      Saturday June 20th in Indian Hills.
-
-    <table style="padding:12px; table-border=1px width:100%" border=1
-           id='locations'>
-    <tr style="background-color: gray; v-align:center
-    font-size:large"><th style="padding:2px; width:40%" >Address</th><th style="padding:2px">Items</th><th style="padding:2px">Day</th></tr>
-
-    <tr><td class=location lat='38.93466' lon='-95.24569' >908 west 27th
-    ter</td><td>Toys, clothing - children & adult (some vintage)</td><td>June
-    20th</td></tr>
-
-    <tr><td class=location lat='38.93082' lon='-95.24550'>901 W 29th
-    terr.</td><td>Clothes (Adult and Baby Girl), Toys, shoes, books, bedding,
-    games, misc. Other items </td><td>June 19th, June 20th</td></tr>
-
-    <tr><td class=location lat='38.93709' lon='-95.24572'>2601 Belle Crest
-    Dr.</td><td>Comic books, games, books, giftware.</td><td>June 20th</td></tr>
-
-    <tr><td class=location lat='38.93484' lon='-95.25081'>2647 Arkansas
-    St.</td><td>vintage jewelry, table, 2 chairs, gardening books, camp chairs,
-    2 sleeping bags & air mattresses.</td><td>June 20th</td></tr>
-
-    <tr><td class=location lat='38.93735' lon='-95.24349'>2538 Belle Haven
-    Dr.</td><td>Baby swing, car seat, infant boys clothes, toys, NASCAR
-    Die-Cast & Misc, Vintage costume jewelry, neon bar lights &
-        mirrors.</td><td>June 19th, June 20th</td></tr>
-
-    <tr><td class=location lat='38.93245' lon='-95.24978'>1207 west 29th
-    court</td><td>Furniture, housewares, lamps, kitchen items, jewelry, makeup,
-        purses, shoes and clothes.</td><td>June 20th</td></tr>
-
-    <tr><td class=location lat='38.93720' lon='-95.25013'>2542 Arkansas
-    St.</td><td>Furniture, Housewares, Furnishings, Children’s Clothing,
-    Christmas Decorations, DVDs, Miscellany</td><td>June 19th, June
-        20th</td></tr>
-
-     <tr><td class=location lat='38.93675' lon='-95.24953'>2553
-     Missouri.</td><td>    Honda mini tiller, color laser printer, kitchen
-      blender, boys clothes (NB-4T), breast pump, queen size mattress
-          (FREE!)</td><td>June 20th</td></tr>
-
-
-    <tr><td class=location lat='38.93519' lon='-95.24759'>1019 W. 27th St</td>
-      <td>Oak desk chair
-    <a href="https://images.craigslist.org/00404_hdteJ3hiteM_600x450.jpg"><img src="https://images.craigslist.org/00404_hdteJ3hiteM_50x50c.jpg"></a>,
-    wooden rocker <a href="https://images.craigslist.org/00h0h_4VxDT6fKBpU_600x450.jpg"><img src="https://images.craigslist.org/00h0h_4VxDT6fKBpU_50x50c.jpg"></a>, wood high chair <a href="https://images.craigslist.org/00h0h_7pS9j0J7VgI_600x450.jpg"><img src="https://images.craigslist.org/00h0h_7pS9j0J7VgI_50x50c.jpg"></a>,
-    and cradle, desk, sleeping bag, life vests, turntable & LPs, CDs, VHS tapes, books, toys, play house, vintage glassware</td><td>June 19th, June 20th</td></tr>
-
-    </table>
-
-<script type="text/javascript">
-
-  var map = L.map('map').setView([35,-95.2461], 16);
-  var osmUrl='https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
-  var osmAttrib='Map data © <a href="https://openstreetmap.org">OpenStreetMap</a> contributors';
-  var osm = new L.TileLayer(osmUrl, {minZoom: 8, maxZoom: 20, attribution: osmAttrib});
-  map.addLayer(osm);
-
-  $('table tr').each(function() {
-
-   latlon = $(this).children().first();
-
-   if (latlon.attr('class') == 'location') {
-    addr = latlon.html();
-    var lat = latlon.attr('lat');
-    var lon = latlon.attr('lon');
-    var items = $(this).html();
-    marker =  L.marker([lat, lon ]).addTo(map);
-    marker.bindPopup("<b>"+addr+"</b><p>"+items+"</p>").openPopup();
-   }
-
-  });
-
-  map.setView([38.9349,-95.2461], 16);
-
-    </script>
+      Saturday June 20th in Indian Hills.</p>
+      <p>Historical residential locations have been removed for privacy.</p>
 
       <p>Join the <a href="https://www.facebook.com/events/679269285536115/">Facebook Event</a></p>
       <p>Find the <a href="https://lawrence.craigslist.org/gms/5040118064.html">Craigslist Advertising Here</a></p>

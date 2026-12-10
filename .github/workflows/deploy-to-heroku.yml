@@ -1,5 +1,6 @@
 name: Deploy to Heroku
 
+# Automatically deploy to Heroku when code is pushed to main branch
 on:
   push:
     branches:

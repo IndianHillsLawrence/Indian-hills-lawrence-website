@@ -1,5 +1,5 @@
 # Use nginx as the base image to serve static HTML
-FROM nginx:alpine
+FROM nginx:latest
 
 # Copy website files to nginx document root
 COPY . /usr/share/nginx/html/

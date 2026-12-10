@@ -27,12 +27,13 @@ jobs:
             exit 1
           fi
           
-          # Add Heroku remote
-          git remote add heroku "https://git.heroku.com/$HEROKU_APP_NAME.git" || git remote set-url heroku "https://git.heroku.com/$HEROKU_APP_NAME.git"
-          
           # Set git credentials for Heroku deployment
           git config user.email "deployment@heroku.com"
           git config user.name "Heroku Deployment Bot"
+          
+          # Add Heroku remote with embedded credentials
+          git remote add heroku "https://heroku:${HEROKU_API_KEY}@git.heroku.com/${HEROKU_APP_NAME}.git" || \
+          git remote set-url heroku "https://heroku:${HEROKU_API_KEY}@git.heroku.com/${HEROKU_APP_NAME}.git"
           
           # Push to Heroku (this will trigger a build on Heroku's side using the Procfile and buildpacks)
           git push -f heroku main:main

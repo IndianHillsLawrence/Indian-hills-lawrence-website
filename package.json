@@ -1,0 +1,20 @@
+{
+  "name": "indian-hills-lawrence-website",
+  "version": "1.0.0",
+  "description": "Indian Hills neighborhood website for Lawrence, Kansas",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 5000",
+    "serve": "npx http-server . -p 8080"
+  },
+  "keywords": [
+    "neighborhood",
+    "lawrence",
+    "kansas"
+  ],
+  "author": "Indian Hills HOA",
+  "license": "MIT",
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}

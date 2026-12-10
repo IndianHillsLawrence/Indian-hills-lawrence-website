@@ -8,6 +8,7 @@
   <meta name="description" content="Website for the Indian Hills Neighborhood Association in Lawrence, Kansas.">
 
   <link rel="stylesheet" href="stylesheets/stylesheet.css" media="screen">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="site-search.css">
   <script src="site-search.js" defer></script>
   <script src="javascripts/text-disclosures.js" defer></script>
@@ -651,6 +652,46 @@
       border-radius: 8px;
     }
 
+    .boundary-interactive-map {
+      width: 100%;
+      height: min(72vh, 640px);
+      min-height: 420px;
+      margin: 16px auto 0;
+      overflow: hidden;
+      border: 1px solid var(--ihna-border);
+      border-radius: 12px;
+      background: linear-gradient(145deg, #e8eee5, #d5dfd1);
+      box-shadow: 0 14px 30px rgba(24, 45, 28, 0.2);
+    }
+
+    .boundary-outline {
+      filter: drop-shadow(0 2px 2px rgba(25, 45, 28, 0.28));
+    }
+
+    .boundary-interactive-map .leaflet-control-attribution {
+      font-size: 10px;
+    }
+
+    .street-name-label {
+      border: 0;
+      background: transparent;
+      color: #263d2d;
+      font: 700 11px/1.1 Arial, Helvetica, sans-serif;
+      white-space: nowrap;
+      text-align: center;
+      text-shadow:
+        -1px -1px 0 #fff,
+        1px -1px 0 #fff,
+        -1px 1px 0 #fff,
+        1px 1px 0 #fff,
+        0 2px 4px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .address-point-marker {
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    }
+
     .meeting-details {
       margin-top: 12px;
       padding: 18px 20px;
@@ -1082,7 +1123,8 @@
           <span>5:30 PM - 6:30 PM</span><br>
           <span>Billy Mills Middle School Cafeteria</span>
           <ul class="meeting-resource-list">
-            <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Proposed IHNA bylaws-DRAFT</a></li>
+            <li><a href="bylaws/ihna-proposed-bylaws-draft.html">Read the proposed IHNA bylaws draft (HTML)</a></li>
+            <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Download the proposed IHNA bylaws draft (PDF)</a></li>
           </ul>
         </div>
         <details class="event-details">
@@ -1105,7 +1147,8 @@
               <li><a href="docs/agenda/ihna-agenda-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">Download original November 3 agenda PDF (includes boundary map)</a></li>
               <li><a href="minutes/2026-11-03.html">Read November 3, 2026 meeting minutes (HTML, approved December 3)</a></li>
               <li><a href="docs/minutes/ihna-minutes-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">Download the complete November 3 meeting packet (PDF)</a></li>
-              <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Proposed IHNA bylaws-DRAFT</a></li>
+              <li><a href="bylaws/ihna-proposed-bylaws-draft.html">Read the proposed IHNA bylaws draft (HTML)</a></li>
+              <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Download the proposed IHNA bylaws draft (PDF)</a></li>
             </ul>
           </div>
           <div class="meeting-details">
@@ -1480,10 +1523,17 @@
         <p>Louisiana St. (east), W. 31st St. (south), Naismith Valley Park (west), and W. 24th &amp; W. 25th St. (north).</p>
         <details class="event-details">
           <summary>View the neighborhood boundaries map</summary>
-          <a href="images/indian-hills-boundaries.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size neighborhood boundary map">
-            <img class="boundary-map" src="images/indian-hills-boundaries.png" alt="Neighborhood boundary map for Indian Hills in Lawrence, Kansas; select to open full size">
-          </a>
+          <div id="neighborhood-boundary-map" class="boundary-interactive-map" role="region" aria-label="Interactive Indian Hills neighborhood map with unnamed address points" aria-describedby="boundary-map-help">
+            <p>Loading the interactive map&hellip;</p>
+          </div>
+          <noscript>
+            <p>The interactive map needs JavaScript. Here is the static map instead.</p>
+            <img class="boundary-map" src="images/indian-hills-boundaries.svg" alt="Indian Hills neighborhood boundary with unnamed City address-point markers">
+          </noscript>
+          <p id="boundary-map-help">Use the +/− controls, scroll wheel, or pinch to zoom. Drag to pan; street names appear as you zoom in.</p>
+          <p><a href="images/indian-hills-boundaries.svg" target="_blank" rel="noopener noreferrer">Open the static map image</a></p>
         </details>
+        <p>No resident names or property addresses are shown.</p>
       </section>
 
       <section class="content-card" id="archive">
@@ -1618,6 +1668,8 @@
       article.querySelector('summary').focus();
     });
   </script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="javascripts/boundaries-map.js" defer></script>
 <script data-goatcounter="https://indianhillslawrence.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

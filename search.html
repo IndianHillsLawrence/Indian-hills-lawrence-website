@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the Indian Hills Neighborhood Association website and documents.">
+  <meta name="robots" content="noindex">
+  <title>Search | Indian Hills Neighborhood Association</title>
+  <link rel="stylesheet" href="site-search.css">
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; background: #f4f2eb; color: #26342a; }
+    main { max-width: 900px; margin: 2rem auto; padding: 1.5rem; }
+    a { color: #1d5a38; }
+  </style>
+  <link rel="stylesheet" href="stylesheets/theme.css">
+  <script src="site-search.js" defer></script>
+</head>
+<body class="page-theme">
+  <div class="legal-wrapper">
+    <header class="legal-header">
+      <a class="page-brand" href="index.html" aria-label="Indian Hills Neighborhood Association home">
+        <span class="page-brand-name">Indian Hills</span>
+        <span class="page-brand-tagline">Neighborhood Association &middot; Lawrence, Kansas</span>
+      </a>
+    </header>
+  <main class="legal-card">
+    <a href="./">← Indian Hills home</a>
+    <h1>Search the website</h1>
+    <form class="site-search-form" role="search">
+      <label class="site-search-label" for="site-search-input">Search this website</label>
+      <input id="site-search-input" type="search" required maxlength="200" placeholder="Search this site">
+      <button type="submit">Search</button>
+    </form>
+    <p>Search includes extractable PDF text. Scanned pages and images may not be searchable.</p>
+    <noscript>JavaScript is required to search.</noscript>
+    <p id="site-search-status" role="status" aria-live="polite"></p>
+    <ul class="site-search-results" id="site-search-results"></ul>
+  </main>
+  </div>
+</body>
+</html>

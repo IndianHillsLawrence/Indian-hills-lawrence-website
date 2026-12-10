@@ -1,5 +1,24 @@
 Website for Indian Hills Neighborhood Association Lawrence, Kansas
 
+Expandable sections open using their summary and close when their expanded text is clicked.
+Links, buttons, embedded content, text selection, and keyboard controls remain available.
+
+## Website search
+
+Search runs in the browser against the public `search-index.json`. Use a local HTTP server
+(for example, `python -m http.server`) to preview it; opening files directly may prevent the
+index from loading. Search terms appear in the address-bar fragment and browser history, but
+the search feature does not send them to a search provider.
+
+After changing site HTML or PDFs, stage any new pages and documents. Install the PDF reader with
+`pip install -r scripts/search-requirements.txt`, then run `python scripts/build-search-index.py`
+from the repository root. Carefully review the entire generated index before publishing it:
+extracted PDF text can include hidden or personal information, even if it is not visible on the
+page. Scanned pages without extractable text are not searchable. Commit the approved index with
+the content changes. Run `python scripts/build-search-index.py --check` to check whether the
+index is outdated; without rebuilding, search results may be stale. Changes made directly on
+GitHub also require an index update and review before publishing.
+
 ## Events calendar
 
 The homepage `#calendar` section embeds the association's public Google Calendar. To add or change events, edit the calendar in Google Calendar; the website updates automatically. The calendar must stay shared as "Make available to public". To point the site at a different calendar, replace the `src=` calendar ID (URL-encoded, `@` as `%40`) in the `#calendar` section of `index.html`.

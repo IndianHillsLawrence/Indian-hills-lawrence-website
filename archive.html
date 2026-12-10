@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Archived Indian Hills Neighborhood Association events from 2014, 2015, and 2026, including the Neighborhood Fall Festival and 27th Street Safe Streets Campaign.">
   <title>Website Archive | Indian Hills Neighborhood Association</title>
+  <script src="javascripts/text-disclosures.js" defer></script>
   <style>
     :root {
       --ihna-green: #1f4d2f;
@@ -75,6 +76,8 @@
 
     .link-list li + li { margin-top: 8px; }
 
+    details[open] { cursor: pointer; }
+
     .archive-table-wrap { overflow-x: auto; }
 
     .archive-nominations-table {
@@ -117,12 +120,14 @@
       .content-card { padding: 20px 16px; }
     }
   </style>
+  <link rel="stylesheet" href="stylesheets/theme.css">
 </head>
-<body>
+<body class="page-theme">
   <div class="wrapper">
     <header class="site-header">
-      <a href="index.html" aria-label="Indian Hills Neighborhood Association home">
-        <img src="images/indianhills.png" alt="Indian Hills Neighborhood Association, Lawrence Kansas">
+      <a class="page-brand" href="index.html" aria-label="Indian Hills Neighborhood Association home">
+        <span class="page-brand-name">Indian Hills</span>
+        <span class="page-brand-tagline">Neighborhood Association &middot; Lawrence, Kansas</span>
       </a>
     </header>
 
@@ -219,6 +224,11 @@
             </table>
           </div>
         </details>
+      </section>
+
+      <section class="content-card">
+        <h2>Proposed IHNA Bylaws Review Survey</h2>
+        <p><a href="https://forms.gle/1CN9rkrCSivrnM4J6" target="_blank" rel="noopener noreferrer">Proposed Bylaws Review Survey-IHNA</a></p>
       </section>
 
       <section class="content-card">

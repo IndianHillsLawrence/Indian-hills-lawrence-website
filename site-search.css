@@ -1,0 +1,29 @@
+.site-search-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+nav .site-search-form { flex: 0 0 auto; }
+.site-search-form input {
+  min-width: 0;
+  width: 10rem;
+  padding: 0.45rem;
+  border: 1px solid #53675a;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: #17211a;
+}
+.site-search-form button {
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #1f4d2f;
+  border-radius: 0.25rem;
+  background: #1f4d2f;
+  color: #fff;
+  cursor: pointer;
+}
+.site-search-form :focus-visible { outline: 3px solid #d9b44a; outline-offset: 2px; }
+.site-search-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.site-search-results li { margin: 1.5rem 0; }
+.site-search-results p { margin: 0.35rem 0; }

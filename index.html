@@ -8,6 +8,9 @@
   <meta name="description" content="Website for the Indian Hills Neighborhood Association in Lawrence, Kansas.">
 
   <link rel="stylesheet" href="stylesheets/stylesheet.css" media="screen">
+  <link rel="stylesheet" href="site-search.css">
+  <script src="site-search.js" defer></script>
+  <script src="javascripts/text-disclosures.js" defer></script>
   <link rel="stylesheet" href="stylesheets/pygment_trac.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
   <script src="javascripts/script.js"></script>
@@ -50,13 +53,153 @@
     }
 
     .site-header {
+      background: #f8f2e7;
+      border-bottom: 4px solid #87977a;
+      color: #342632;
+    }
+
+    .site-header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      margin: 0 0 14px;
-      padding: 10px 0 18px;
-      border-bottom: 1px solid var(--ihna-border);
+      gap: 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px clamp(24px, 4vw, 48px);
+    }
+
+    .site-brand {
+      display: block;
+      flex: 0 1 auto;
+      min-width: 0;
+      color: #342632;
+      text-decoration: none;
+    }
+
+    .site-brand:hover {
+      color: #342632;
+      text-decoration: none;
+    }
+
+    .site-brand-name {
+      display: block;
+      font-family: "Bodoni MT", Didot, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 4vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      white-space: nowrap;
+    }
+
+    .site-brand-tagline {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.65rem;
+      letter-spacing: 0.13em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      align-self: stretch;
+      padding-left: 30px;
+      border-left: 1px solid #b6c0ad;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(12px, 1.8vw, 28px);
+    }
+
+    .header-search {
+      align-self: center;
+    }
+
+    .header-search .site-search-form input {
+      border-color: #87977a;
+      border-radius: 6px;
+      background: #fffdf9;
+    }
+
+    .header-search .site-search-form button {
+      border-color: #342632;
+      border-radius: 6px;
+      background: #342632;
+    }
+
+    .header-search .site-search-form :focus-visible {
+      outline-color: #596c50;
+    }
+
+    .header-nav details {
+      position: relative;
+    }
+
+    .header-nav summary {
+      display: block;
+      color: #342632;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .header-nav summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .header-nav summary::after {
+      content: " \25BE";
+      font-size: 0.7em;
+    }
+
+    .header-menu {
+      position: absolute;
+      z-index: 10;
+      top: 100%;
+      right: 0;
+      width: 220px;
+      padding: 8px;
+      background: #fffdf9;
+      border: 1px solid #87977a;
+      border-radius: 8px;
+      box-shadow: 0 8px 18px rgba(52, 38, 50, 0.16);
+    }
+
+    .header-menu a {
+      display: block;
+      padding: 8px 10px;
+      color: #342632;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .header-nav summary:hover,
+    .header-menu a:hover {
+      color: #596c50;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .site-brand:focus-visible,
+    .header-nav summary:focus-visible,
+    .header-menu a:focus-visible {
+      outline: 3px solid #596c50;
+      outline-offset: 4px;
     }
 
     .welcome-board-roster {
@@ -70,47 +213,6 @@
       display: block;
       color: #f7dfa0;
       font-size: 1rem;
-    }
-
-    .site-logo-artwork {
-      display: block;
-      width: 240px;
-      max-width: 100%;
-      height: auto;
-      margin: 0;
-    }
-
-    .site-logo-artwork img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .site-contact {
-      display: flex;
-      justify-content: flex-end;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
-      margin: 0;
-      font-size: 0.9rem;
-      line-height: 1.4;
-      font-weight: 600;
-    }
-
-    .site-contact a {
-      color: var(--ihna-link);
-      text-decoration: none;
-    }
-
-    .site-contact a:hover,
-    .site-contact a:focus {
-      text-decoration: underline;
-    }
-
-    .site-contact a:focus-visible {
-      outline: 2px solid var(--ihna-gold);
-      outline-offset: 2px;
     }
 
     .section-nav {
@@ -462,6 +564,10 @@
       }
     }
 
+    details[open] {
+      cursor: pointer;
+    }
+
     .event-details {
       margin-top: 14px;
       padding: 14px 16px;
@@ -704,28 +810,69 @@
       text-underline-offset: 0.15em;
     }
 
+    @media (max-width: 900px) {
+      .site-header-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .site-brand {
+        text-align: center;
+      }
+
+      .header-actions {
+        align-self: center;
+        align-items: center;
+        margin: 0;
+        padding: 14px 0 0;
+        border-top: 1px solid #b6c0ad;
+        border-left: 0;
+      }
+
+      .header-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (min-width: 641px) and (max-width: 900px) {
+      .header-nav details:first-child .header-menu {
+        left: 0;
+        right: auto;
+      }
+    }
+
     @media (max-width: 640px) {
       .wrapper {
         width: auto;
         padding: 14px 16px 28px;
       }
 
-      .site-header {
-        flex-direction: column;
-        gap: 10px;
-        padding-bottom: 14px;
+      .site-brand-name {
+        font-size: 2.5rem;
       }
 
-      .site-logo-artwork {
-        width: 220px;
+      .site-brand-tagline {
+        font-size: 0.65rem;
+        letter-spacing: 0.1em;
+        white-space: normal;
       }
 
-      .site-contact {
-        align-items: center;
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 4px 14px;
+      .header-nav {
+        position: relative;
+        gap: 8px 20px;
+      }
+
+      .header-nav details {
+        position: static;
+      }
+
+      .header-menu {
+        left: 0;
+        right: 0;
+        width: 100%;
       }
 
       .section-nav {
@@ -795,36 +942,286 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="stylesheets/theme.css">
 </head>
 
-<body>
-  <div class="wrapper">
-    <header class="site-header">
-      <div class="site-logo-artwork">
-        <img src="images/indian-hills-header.png" alt="Indian Hills, Lawrence, Kansas">
+<body class="home-page">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html" aria-label="Indian Hills Neighborhood Association home">
+        <span class="site-brand-name">Indian Hills</span>
+        <span class="site-brand-tagline">Neighborhood Association &middot; Lawrence, Kansas</span>
+      </a>
+      <div class="header-actions">
+        <nav class="header-nav" aria-label="Main navigation">
+          <details name="header-menu">
+            <summary>About</summary>
+            <div class="header-menu">
+              <a href="#about">About the Association</a>
+              <a href="#board-members">Board Members</a>
+              <a href="#boundaries">Neighborhood Boundaries</a>
+              <a href="land-acknowledgment.html">Land Acknowledgment</a>
+              <a href="not-an-hoa.html">Not an HOA</a>
+            </div>
+          </details>
+          <details name="header-menu">
+            <summary>News &amp; Events</summary>
+            <div class="header-menu">
+              <a href="notices.html">Notices</a>
+              <a href="#calendar">Calendar</a>
+              <a href="#archive">Archive</a>
+            </div>
+          </details>
+          <details name="header-menu">
+            <summary>Get Involved</summary>
+            <div class="header-menu">
+              <a href="#survey">Neighborhood Survey</a>
+              <a href="#meetings">Meetings</a>
+              <a href="#attend-online">Attend Online</a>
+              <a href="#calendar">Calendar</a>
+            </div>
+          </details>
+          <details name="header-menu">
+            <summary>Contact</summary>
+            <div class="header-menu">
+              <a href="mailto:indianhillslawrence@gmail.com">Email Us</a>
+              <a href="#listserv">Mailing List (ListServ)</a>
+              <a href="notices.html">Notices</a>
+            </div>
+          </details>
+        </nav>
+        <div class="header-search"></div>
       </div>
-      <p class="site-contact">
-        <a href="https://indianhillslawrence.us/">www.indianhillslawrence.us</a>
-        <a href="mailto:indianhillslawrence@gmail.com">indianhillslawrence@gmail.com</a>
-      </p>
-    </header>
+    </div>
+  </header>
 
-    <nav class="section-nav" aria-label="Page sections">
-      <a href="land-acknowledgment.html">Land Acknowledgment</a>
-      <a href="#boundaries">Boundaries</a>
-      <a href="#meetings">Meetings</a>
-      <a href="#calendar">Calendar</a>
-      <a href="#survey">Survey</a>
-      <a href="#board-members">Board Members</a>
-      <a href="#listserv">ListServ</a>
-      <a href="notices.html">Notices</a>
-      <a href="#archive">Archive</a>
-    </nav>
-    <p class="section-nav-hint" aria-hidden="true">Swipe to see more &rarr;</p>
-
+  <div class="home-layout">
+    <aside class="values-banner" aria-label="Neighborhood values">
+      <ul class="values-list">
+        <li>Community</li>
+        <li>Identity</li>
+        <li>Advocacy</li>
+        <li>Representation</li>
+        <li>Revitalization</li>
+      </ul>
+    </aside>
+  <div class="wrapper">
     <main>
-      <section class="content-card welcome-card">
-        <h1>Indian Hills Neighborhood Association</h1>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Lawrence&rsquo;s first neighborhood association</p>
+          <h1 id="hero-title">Strong neighborhoods start with <em>connected neighbors.</em></h1>
+          <p>All Indian Hills neighbors are welcome, homeowners and renters alike.</p>
+          <div class="hero-actions">
+            <a class="button-link" href="#meetings">Explore neighborhood meetings</a>
+            <a class="hero-text-link" href="#survey">Share your ideas <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <span class="hero-panel-kicker">Indian Hills &middot; Lawrence, Kansas</span>
+          <p>Not an HOA.<br><em>A neighborhood association.</em></p>
+          <svg class="neighborhood-landscape" viewBox="0 0 500 170" aria-hidden="true" focusable="false">
+            <path d="M0 127c71-35 132-42 204-16 67 24 118-8 168-29 48-20 89-11 128 9v79H0Z" fill="#80977a"/>
+            <path d="M0 151c67-25 128-24 186-6 68 21 126 2 180-15 52-17 95-13 134 0v40H0Z" fill="#aabca0"/>
+            <g stroke="#53694f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M38 116V78l31-25 31 25v38" fill="#f3dcc3"/>
+              <path d="M32 81 69 50l37 31" fill="none" stroke="#d7a185" stroke-width="7"/>
+              <rect x="60" y="92" width="17" height="24" rx="3" fill="#bb8e75"/>
+              <rect x="43" y="85" width="10" height="10" rx="3" fill="#d2e0d1"/>
+              <rect x="84" y="85" width="10" height="10" rx="3" fill="#d2e0d1"/>
+              <path d="M167 111V76l35-22 35 22v35" fill="#eacfb4"/>
+              <path d="m161 79 41-28 41 28" fill="none" stroke="#c98f75" stroke-width="7"/>
+              <rect x="177" y="88" width="15" height="23" rx="3" fill="#ad836e"/>
+              <rect x="212" y="88" width="15" height="23" rx="3" fill="#ad836e"/>
+              <path d="M334 99V49h66v50" fill="#f2e3cf"/>
+              <path d="M329 50h76" stroke="#c7927a" stroke-width="7"/>
+              <rect x="342" y="59" width="12" height="11" rx="3" fill="#d0dfd0"/>
+              <rect x="379" y="59" width="12" height="11" rx="3" fill="#d0dfd0"/>
+              <rect x="342" y="78" width="12" height="11" rx="3" fill="#d0dfd0"/>
+              <rect x="379" y="78" width="12" height="11" rx="3" fill="#d0dfd0"/>
+              <rect x="361" y="78" width="12" height="21" rx="3" fill="#b68e7a"/>
+            </g>
+            <g fill="#c8d6b7">
+              <circle cx="130" cy="99" r="13"/>
+              <circle cx="278" cy="93" r="15"/>
+              <circle cx="441" cy="82" r="13"/>
+            </g>
+          </svg>
+          <span class="hero-panel-foot">Proud member of LAN &middot; Established 1974</span>
+        </div>
+      </section>
+      <section class="content-card meeting-card card-with-neighbor" id="meetings">
+        <details class="neighbor-peek neighbor-peek--inset">
+          <summary>
+            <span class="neighbor-peek-label">Raccoon: advocacy message</span>
+            <svg class="neighbor-illustration" viewBox="0 0 112 100" aria-hidden="true" focusable="false">
+              <ellipse cx="28" cy="33" rx="13" ry="17" transform="rotate(-25 28 33)" fill="#a5a6a0" stroke="#626562" stroke-width="2.5"/>
+              <ellipse cx="84" cy="33" rx="13" ry="17" transform="rotate(25 84 33)" fill="#a5a6a0" stroke="#626562" stroke-width="2.5"/>
+              <ellipse cx="28" cy="33" rx="7" ry="10" transform="rotate(-25 28 33)" fill="#e1b9b1"/>
+              <ellipse cx="84" cy="33" rx="7" ry="10" transform="rotate(25 84 33)" fill="#e1b9b1"/>
+              <path d="M17 69c0-25 16-42 39-42s39 17 39 42c0 12-6 19-16 21H33c-10-2-16-9-16-21Z" fill="#c6c7bd" stroke="#626562" stroke-width="2.5"/>
+              <ellipse cx="40" cy="59" rx="13" ry="10" transform="rotate(-12 40 59)" fill="#737873"/>
+              <ellipse cx="72" cy="59" rx="13" ry="10" transform="rotate(12 72 59)" fill="#737873"/>
+              <ellipse cx="56" cy="73" rx="23" ry="15" fill="#f3ede3"/>
+              <ellipse cx="41" cy="59" rx="3" ry="3.8" fill="#302d2d"/>
+              <ellipse cx="71" cy="59" rx="3" ry="3.8" fill="#302d2d"/>
+              <ellipse cx="56" cy="69" rx="3.5" ry="2.5" fill="#575451"/>
+              <path d="M56 72c0 5-5 7-8 3m8-3c0 5 5 7 8 3" fill="none" stroke="#626562" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 92h92" stroke="#aab8a0" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="26" cy="87" rx="12" ry="8" fill="#c6c7bd" stroke="#626562" stroke-width="2.5"/>
+              <ellipse cx="86" cy="87" rx="12" ry="8" fill="#c6c7bd" stroke="#626562" stroke-width="2.5"/>
+            </svg>
+            <span class="neighbor-peek-hint" aria-hidden="true">Tap me</span>
+          </summary>
+          <p>Speaking up for neighborhood priorities.</p>
+        </details>
+        <h2>Neighborhood Meetings</h2>
+        <div class="meeting-details" style="margin-top: 14px;">
+          <strong>Next Meeting</strong>
+          <strong>Wednesday, January 6, 2027</strong>
+          <span>5:30 PM - 6:30 PM</span><br>
+          <span>Billy Mills Middle School Cafeteria</span>
+          <ul class="meeting-resource-list">
+            <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Proposed IHNA bylaws-DRAFT</a></li>
+          </ul>
+        </div>
+        <details class="event-details">
+          <summary>Past Meetings &amp; Minutes</summary>
+          <div class="meeting-details">
+            <strong>Thursday, December 3, 2026</strong>
+            <span>5:30 PM - 6:30 PM</span><br>
+            <span>Billy Mills Middle School Cafeteria</span>
+            <ul class="meeting-resource-list">
+              <li><a href="docs/agenda/ihna-agenda-2026-12-03.pdf" target="_blank" rel="noopener noreferrer">December 3, 2026 meeting agenda</a></li>
+            </ul>
+          </div>
+          <div class="meeting-details">
+            <strong>Tuesday, November 3, 2026</strong>
+            <span>5:30 PM - 6:30 PM</span><br>
+            <span>Billy Mills Middle School Cafeteria</span>
+            <ul class="meeting-resource-list">
+              <li><a href="docs/agenda/ihna-agenda-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">November 3, 2026 meeting agenda</a></li>
+              <li><a href="docs/minutes/ihna-minutes-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">November 3, 2026 meeting minutes-(Approved December 3, 2026)</a></li>
+              <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Proposed IHNA bylaws-DRAFT</a></li>
+            </ul>
+          </div>
+          <div class="meeting-details">
+            <strong>Tuesday, October 6, 2026</strong>
+            <span>5:30 PM - 6:30 PM</span><br>
+            <span>Billy Mills Middle School Cafeteria</span>
+            <ul class="meeting-resource-list">
+              <li><a href="docs/agenda/ihna-agenda-2026-10-06.pdf" target="_blank" rel="noopener noreferrer">October 6, 2026 meeting agenda</a></li>
+              <li><a href="docs/minutes/ihna-minutes-2026-10-06.pdf" target="_blank" rel="noopener noreferrer">October 6, 2026 meeting minutes-(Approved November 3, 2026)</a></li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section class="content-card" id="attend-online">
+        <h2>Attend Online (Optional)</h2>
+        <p>
+          The Board meets in person at <strong>Billy Mills Middle School Cafeteria</strong>, but we know
+          that schedules, transportation, weather, and other commitments can sometimes make attending
+          difficult. To help make meetings more accessible, residents who cannot attend in person are
+          welcome to join online through Google Meet.
+        </p>
+        <p>
+          <a class="button-link" href="https://meet.google.com/hqh-shuw-mux?authuser=0" target="_blank" rel="noopener noreferrer">Join the meeting on Google Meet</a>
+        </p>
+
+        <details class="event-details">
+          <summary>Read online meeting guidance, recording notice, and ground rules</summary>
+          <h3>New to Google Meet?</h3>
+          <p>
+            Simply open the meeting link in a supported web browser or the Google Meet app. If prompted,
+            enter your name and request to join. Once admitted, you will be able to follow along with the meeting.
+          </p>
+          <p>
+            To help reduce background noise and ensure everyone can hear clearly, please keep your
+            microphone muted at all times. Because our meetings are conducted in a large meeting space
+            and the Association has limited equipment for hybrid meetings, online participants will not
+            be recognized to speak directly during the meeting.
+          </p>
+
+          <h3>Participating Online</h3>
+          <p>
+            The Association does not guarantee uninterrupted audio, video, or internet connectivity for
+            remote attendees. The online meeting option is provided as a convenience for residents who
+            cannot attend in person. The meeting is designed primarily for in-person attendance, and
+            online participation is intended to help residents observe and follow the discussion when
+            they are unable to attend.
+          </p>
+          <p>
+            If you would like to make a comment, ask a question, or provide feedback during the meeting,
+            please submit your comment using the Google Meet chat feature. The meeting moderator will
+            monitor the chat and relay comments and questions from online attendees to the President at
+            the appropriate time.
+          </p>
+          <p>
+            We will make every reasonable effort to accommodate online participation; however, due to
+            the limitations of our meeting space and equipment, there may occasionally be delays or
+            situations where online comments cannot be addressed immediately.
+          </p>
+
+          <h3>Recording Notice</h3>
+          <p>
+            Meetings are recorded to assist with preparing minutes, maintaining an official record of
+            Board proceedings, and making meeting information available to residents who are unable to attend.
+          </p>
+          <p>
+            By joining the online meeting, you acknowledge that your name, voice, video, chat messages,
+            and any comments you submit may be captured in the recording and may become part of the
+            Association&rsquo;s records.
+          </p>
+
+          <h3>A Few Ground Rules</h3>
+          <p>
+            We want our meetings to be welcoming, productive, and neighborly. Please treat others with
+            courtesy and respect, even when opinions differ.
+          </p>
+          <p>
+            A little disagreement is normal. Passionate discussion is normal. Turning the meeting into a
+            reality TV reunion special is not.
+          </p>
+          <p>
+            Harassment, profanity, personal attacks, disruptive behavior, excessive spamming of the chat,
+            or other inappropriate conduct will not be tolerated. Participants who engage in such behavior
+            may be muted, removed from the online meeting, or restricted from using the chat.
+          </p>
+          <p>
+            In short: be kind, be respectful, and remember that we&rsquo;re all neighbors working together
+            to make our community a little better.
+          </p>
+        </details>
+      </section>
+
+      <section class="content-card welcome-card" id="about">
+        <details class="neighbor-peek">
+          <summary>
+            <span class="neighbor-peek-label">Squirrel: community message</span>
+            <svg class="neighbor-illustration" viewBox="0 0 112 100" aria-hidden="true" focusable="false">
+              <path d="M78 80c18 5 29-5 29-20 0-15-13-16-12-29-7 6-5 15 0 23 5 10-1 14-13 12" fill="#bc906b" stroke="#795b4b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <ellipse cx="28" cy="33" rx="13" ry="19" transform="rotate(-25 28 33)" fill="#c69a75" stroke="#795b4b" stroke-width="2.5"/>
+              <ellipse cx="84" cy="33" rx="13" ry="19" transform="rotate(25 84 33)" fill="#c69a75" stroke="#795b4b" stroke-width="2.5"/>
+              <ellipse cx="29" cy="33" rx="7" ry="12" transform="rotate(-25 29 33)" fill="#edc0b1"/>
+              <ellipse cx="83" cy="33" rx="7" ry="12" transform="rotate(25 83 33)" fill="#edc0b1"/>
+              <path d="M17 69c0-25 16-42 39-42s39 17 39 42c0 12-6 19-16 21H33c-10-2-16-9-16-21Z" fill="#d2a882" stroke="#795b4b" stroke-width="2.5"/>
+              <ellipse cx="56" cy="71" rx="24" ry="16" fill="#f9e6d2"/>
+              <ellipse cx="35" cy="68" rx="7" ry="4" fill="#efb2aa" opacity=".7"/>
+              <ellipse cx="77" cy="68" rx="7" ry="4" fill="#efb2aa" opacity=".7"/>
+              <ellipse cx="42" cy="59" rx="3" ry="3.8" fill="#503e39"/>
+              <ellipse cx="70" cy="59" rx="3" ry="3.8" fill="#503e39"/>
+              <ellipse cx="56" cy="69" rx="3.5" ry="2.5" fill="#795b4b"/>
+              <path d="M56 72c0 5-5 7-8 3m8-3c0 5 5 7 8 3" fill="none" stroke="#795b4b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 92h92" stroke="#aab8a0" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="26" cy="87" rx="12" ry="8" fill="#d2a882" stroke="#795b4b" stroke-width="2.5"/>
+              <ellipse cx="86" cy="87" rx="12" ry="8" fill="#d2a882" stroke="#795b4b" stroke-width="2.5"/>
+            </svg>
+            <span class="neighbor-peek-hint" aria-hidden="true">Tap me</span>
+          </summary>
+          <p>Bringing neighbors together.</p>
+        </details>
+        <h2>Indian Hills Neighborhood Association</h2>
         <p class="established-year">Established 1974</p>
         <p class="welcome-board-roster">
           <strong>IHNA Board Members</strong>
@@ -868,96 +1265,29 @@
         </details>
       </section>
 
-      <div class="standalone-button" id="land-acknowledgment">
-        <a class="button-link" href="land-acknowledgment.html">Land Acknowledgment</a>
-      </div>
-      <div class="standalone-button">
-        <a class="button-link" href="not-an-hoa.html">Not an HOA. A Neighborhood Association.</a>
-      </div>
-
-      <section class="content-card" id="calendar">
-        <details class="calendar-details">
-          <summary><h2>Neighborhood Calendar</h2></summary>
-          <p>Upcoming Indian Hills events and meetings.</p>
-          <p><a href="https://calendar.google.com/calendar/u/0/embed?src=d7a93ce16836d321154e1d7da00b85ce4d6ead0ffe6e48f12aed830610e91288%40group.calendar.google.com&amp;ctz=America%2FChicago" target="_blank" rel="noopener noreferrer">Open the calendar in Google Calendar</a></p>
-          <iframe class="calendar-frame" title="Indian Hills Neighborhood Association public events calendar" src="https://calendar.google.com/calendar/embed?src=d7a93ce16836d321154e1d7da00b85ce4d6ead0ffe6e48f12aed830610e91288%40group.calendar.google.com&amp;ctz=America%2FChicago&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTz=0"></iframe>
-          <button class="close-calendar" type="button">Close calendar</button>
+      <section class="content-card board-members-card card-with-neighbor" id="board-members">
+        <details class="neighbor-peek neighbor-peek--inset">
+          <summary>
+            <span class="neighbor-peek-label">Fox: representation message</span>
+            <svg class="neighbor-illustration" viewBox="0 0 112 100" aria-hidden="true" focusable="false">
+              <path d="M20 53c-3-15-2-30 3-39 3-5 8-3 13 3l14 17M92 53c3-15 2-30-3-39-3-5-8-3-13 3L62 34" fill="#d3946d" stroke="#875b49" stroke-width="2.5" stroke-linejoin="round"/>
+              <path d="M27 27c0-5 3-5 6-1l8 10-13 5M85 27c0-5-3-5-6-1l-8 10 13 5" fill="#f2c5ad"/>
+              <path d="M16 68c0-24 16-40 40-40s40 16 40 40c0 13-7 20-17 22H33c-10-2-17-9-17-22Z" fill="#e3aa7f" stroke="#875b49" stroke-width="2.5"/>
+              <path d="M19 68c8 2 15 1 21-4 4 5 10 7 16 7s12-2 16-7c6 5 13 6 21 4-1 14-8 20-17 22H36c-9-2-16-8-17-22Z" fill="#fae8d5"/>
+              <ellipse cx="41" cy="58" rx="3" ry="3.8" fill="#503e39"/>
+              <ellipse cx="71" cy="58" rx="3" ry="3.8" fill="#503e39"/>
+              <ellipse cx="33" cy="70" rx="6" ry="3.5" fill="#efb2aa" opacity=".7"/>
+              <ellipse cx="79" cy="70" rx="6" ry="3.5" fill="#efb2aa" opacity=".7"/>
+              <ellipse cx="56" cy="70" rx="3.5" ry="2.5" fill="#795b4b"/>
+              <path d="M56 73c0 5-5 7-8 3m8-3c0 5 5 7 8 3" fill="none" stroke="#795b4b" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 92h92" stroke="#aab8a0" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="26" cy="87" rx="12" ry="8" fill="#e3aa7f" stroke="#875b49" stroke-width="2.5"/>
+              <ellipse cx="86" cy="87" rx="12" ry="8" fill="#e3aa7f" stroke="#875b49" stroke-width="2.5"/>
+            </svg>
+            <span class="neighbor-peek-hint" aria-hidden="true">Tap me</span>
+          </summary>
+          <p>Making sure neighbors have a voice.</p>
         </details>
-      </section>
-
-      <section class="content-card" id="boundaries">
-        <h2>Neighborhood Boundaries</h2>
-        <p>Louisiana St. (east), W. 31st St. (south), Naismith Valley Park (west), and W. 24th &amp; W. 25th St. (north).</p>
-        <details class="event-details">
-          <summary>View the neighborhood boundaries map</summary>
-          <a href="images/indian-hills-boundaries.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size neighborhood boundary map">
-            <img class="boundary-map" src="images/indian-hills-boundaries.png" alt="Neighborhood boundary map for Indian Hills in Lawrence, Kansas; select to open full size">
-          </a>
-        </details>
-      </section>
-
-      <section class="content-card meeting-card" id="meetings">
-        <h2>Neighborhood Meetings</h2>
-        <div class="meeting-details" style="margin-top: 14px;">
-          <strong>Next Meeting</strong>
-          <strong>Thursday, December 3, 2026</strong>
-          <span>5:30 PM - 6:30 PM</span><br>
-          <span>Location: Pending</span>
-          <ul class="meeting-resource-list">
-            <li><a href="https://indianhillslawrence.us/docs/minutes/ihna-minutes-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">November 3, 2026 meeting minutes - DRAFT</a></li>
-            <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Proposed IHNA bylaws-DRAFT</a></li>
-            <li><a href="https://forms.gle/1CN9rkrCSivrnM4J6" target="_blank" rel="noopener noreferrer">Proposed Bylaws Review Survey-IHNA</a></li>
-          </ul>
-        </div>
-        <details class="event-details">
-          <summary>Past Meetings &amp; Minutes</summary>
-          <div class="meeting-details">
-            <strong>Tuesday, November 3, 2026</strong>
-            <span>5:30 PM - 6:30 PM</span><br>
-            <span>Billy Mills Middle School Cafeteria</span>
-            <ul class="meeting-resource-list">
-              <li><a href="docs/agenda/ihna-agenda-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">November 3, 2026 meeting agenda</a></li>
-              <li><a href="docs/minutes/ihna-minutes-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">November 3, 2026 meeting minutes - DRAFT</a></li>
-              <li><a href="docs/bylaws/ihna-proposed-bylaws-draft.pdf" target="_blank" rel="noopener noreferrer">Proposed IHNA bylaws-DRAFT</a></li>
-              <li><a href="https://forms.gle/1CN9rkrCSivrnM4J6" target="_blank" rel="noopener noreferrer">Proposed Bylaws Review Survey-IHNA</a></li>
-            </ul>
-          </div>
-          <div class="meeting-details">
-            <strong>Tuesday, October 6, 2026</strong>
-            <span>5:30 PM - 6:30 PM</span><br>
-            <span>Billy Mills Middle School Cafeteria</span>
-            <ul class="meeting-resource-list">
-              <li><a href="docs/agenda/ihna-agenda-2026-10-06.pdf" target="_blank" rel="noopener noreferrer">October 6, 2026 meeting agenda</a></li>
-              <li><a href="docs/minutes/ihna-minutes-2026-10-06.pdf" target="_blank" rel="noopener noreferrer">October 6, 2026 meeting minutes-(Approved November 3, 2026)</a></li>
-            </ul>
-          </div>
-        </details>
-      </section>
-
-      <section class="content-card" id="survey">
-        <h2>Neighborhood Survey</h2>
-        <p>We want to hear from neighbors about community priorities, concerns, and ideas for improving the Indian Hills neighborhood.</p>
-        <p><a class="button-link" href="https://forms.gle/Tnnus8QQrAuistJ39" target="_blank" rel="noopener noreferrer">Take the neighborhood survey</a></p>
-        <p><a href="docs/surveys/ihna-survey-summary-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">October 2026 neighborhood survey summary</a></p>
-      </section>
-
-      <section class="content-card" id="listserv">
-        <h2>Mailing List (ListServ)</h2>
-        <p>Receive neighborhood notices, meeting updates, and community announcements from the Indian Hills Neighborhood Association.</p>
-        <p>ListServ communications are limited to official Association business, including meeting notices, meeting minutes, neighborhood-specific events, and other Association-related information.</p>
-        <p><a href="docs/policies/ihna-email-listserv-policy-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">IHNA Email and Listserv Policy - 11-03-2026</a></p>
-        <p>
-          <a class="button-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf1jhB8aT7YlSWwZ2YY4vqrOhVYoWbbRek1bxTcdxTz_sDBdg/viewform" target="_blank" rel="noopener noreferrer">Join the mailing list</a>
-        </p>
-      </section>
-
-      <section class="content-card" id="archive">
-        <h2>Website Archive</h2>
-        <p>Browse past neighborhood event pages and the 27th Street Safe Streets Campaign.</p>
-        <p><a class="button-link" href="archive.html">Visit the website archive</a></p>
-      </section>
-
-      <section class="content-card board-members-card" id="board-members">
         <h2>IHNA Board Members</h2>
         <p>Angie West - President | Laura Gloeckner - Secretary | Daniel Amberg – Treasurer | Katie Gannaway – Beautification and Green Space Chair | Stewart Gubler – Member at Large | Blain McNabb – Member at Large</p>
         <p>Board members volunteer their time to serve the Indian Hills neighborhood by building community, addressing neighborhood concerns, and representing residents in discussions with the City of Lawrence and other organizations. Volunteering is one of the most meaningful ways neighbors can give back to their community, and we are incredibly fortunate to have residents willing to dedicate their time, talents, and energy to helping make Indian Hills a great place to call home. Their service helps bring neighbors together, strengthen community connections, and ensure that our neighborhood continues to thrive for generations to come.</p>
@@ -1060,17 +1390,113 @@
         </details>
       </section>
 
+      <div class="standalone-button" id="land-acknowledgment">
+        <a class="button-link" href="land-acknowledgment.html">Land Acknowledgment</a>
+      </div>
+      <div class="standalone-button">
+        <a class="button-link" href="not-an-hoa.html">Not an HOA. A Neighborhood Association.</a>
+      </div>
+
+      <section class="content-card" id="calendar">
+        <details class="calendar-details">
+          <summary><h2>Neighborhood Calendar</h2></summary>
+          <p>Upcoming Indian Hills events and meetings.</p>
+          <p><a href="https://calendar.google.com/calendar/u/0/embed?src=d7a93ce16836d321154e1d7da00b85ce4d6ead0ffe6e48f12aed830610e91288%40group.calendar.google.com&amp;ctz=America%2FChicago" target="_blank" rel="noopener noreferrer">Open the calendar in Google Calendar</a></p>
+          <iframe class="calendar-frame" title="Indian Hills Neighborhood Association public events calendar" src="https://calendar.google.com/calendar/embed?src=d7a93ce16836d321154e1d7da00b85ce4d6ead0ffe6e48f12aed830610e91288%40group.calendar.google.com&amp;ctz=America%2FChicago&amp;mode=MONTH&amp;showTitle=0&amp;showPrint=0&amp;showTz=0"></iframe>
+          <button class="close-calendar" type="button">Close calendar</button>
+        </details>
+      </section>
+
+      <section class="content-card card-with-neighbor" id="survey">
+        <details class="neighbor-peek neighbor-peek--inset">
+          <summary>
+            <span class="neighbor-peek-label">Turtle: revitalization message</span>
+            <svg class="neighbor-illustration" viewBox="0 0 112 100" aria-hidden="true" focusable="false">
+              <ellipse cx="56" cy="70" rx="43" ry="22" fill="#8ba281" stroke="#63755d" stroke-width="2.5"/>
+              <path d="M26 69c5-18 17-28 30-28s25 10 30 28" fill="#a8bd96" stroke="#63755d" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M44 47 56 41l12 6 3 14-15 9-15-9Z" fill="#c8d6b7" stroke="#839875" stroke-width="2"/>
+              <ellipse cx="56" cy="67" rx="28" ry="24" fill="#c6d9ac" stroke="#63755d" stroke-width="2.5"/>
+              <ellipse cx="41" cy="69" rx="6" ry="3.5" fill="#edb8ac" opacity=".7"/>
+              <ellipse cx="71" cy="69" rx="6" ry="3.5" fill="#edb8ac" opacity=".7"/>
+              <ellipse cx="46" cy="61" rx="3" ry="3.8" fill="#455144"/>
+              <ellipse cx="66" cy="61" rx="3" ry="3.8" fill="#455144"/>
+              <path d="M50 72q6 7 12 0" fill="none" stroke="#63755d" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 92h92" stroke="#aab8a0" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="27" cy="87" rx="12" ry="8" fill="#c6d9ac" stroke="#63755d" stroke-width="2.5"/>
+              <ellipse cx="85" cy="87" rx="12" ry="8" fill="#c6d9ac" stroke="#63755d" stroke-width="2.5"/>
+            </svg>
+            <span class="neighbor-peek-hint" aria-hidden="true">Tap me</span>
+          </summary>
+          <p>Renewing our connections and shared spaces.</p>
+        </details>
+        <h2>Neighborhood Survey</h2>
+        <p>We want to hear from neighbors about community priorities, concerns, and ideas for improving the Indian Hills neighborhood.</p>
+        <p><a class="button-link" href="https://forms.gle/Tnnus8QQrAuistJ39" target="_blank" rel="noopener noreferrer">Take the neighborhood survey</a></p>
+        <p><a href="docs/surveys/ihna-survey-summary-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">October 2026 neighborhood survey summary</a></p>
+      </section>
+
+      <section class="content-card" id="listserv">
+        <h2>Mailing List (ListServ)</h2>
+        <p>Receive neighborhood notices, meeting updates, and community announcements from the Indian Hills Neighborhood Association.</p>
+        <p>ListServ communications are limited to official Association business, including meeting notices, meeting minutes, neighborhood-specific events, and other Association-related information.</p>
+        <p><a href="docs/policies/ihna-email-listserv-policy-2026-11-03.pdf" target="_blank" rel="noopener noreferrer">IHNA Email and Listserv Policy - 11-03-2026</a></p>
+        <p>
+          <a class="button-link" href="https://docs.google.com/forms/d/e/1FAIpQLSf1jhB8aT7YlSWwZ2YY4vqrOhVYoWbbRek1bxTcdxTz_sDBdg/viewform" target="_blank" rel="noopener noreferrer">Join the mailing list</a>
+        </p>
+      </section>
+
+      <section class="content-card card-with-neighbor" id="boundaries">
+        <details class="neighbor-peek neighbor-peek--inset">
+          <summary>
+            <span class="neighbor-peek-label">Rabbit: identity message</span>
+            <svg class="neighbor-illustration" viewBox="0 0 112 100" aria-hidden="true" focusable="false">
+              <ellipse cx="35" cy="31" rx="11" ry="27" transform="rotate(-12 35 31)" fill="#e3d4c7" stroke="#8d7a70" stroke-width="2.5"/>
+              <ellipse cx="77" cy="31" rx="11" ry="27" transform="rotate(12 77 31)" fill="#e3d4c7" stroke="#8d7a70" stroke-width="2.5"/>
+              <ellipse cx="35" cy="31" rx="5.5" ry="19" transform="rotate(-12 35 31)" fill="#edc0b9"/>
+              <ellipse cx="77" cy="31" rx="5.5" ry="19" transform="rotate(12 77 31)" fill="#edc0b9"/>
+              <path d="M17 69c0-23 16-39 39-39s39 16 39 39c0 12-6 19-16 21H33c-10-2-16-9-16-21Z" fill="#f0e2d5" stroke="#8d7a70" stroke-width="2.5"/>
+              <ellipse cx="35" cy="69" rx="7" ry="4" fill="#efb6af" opacity=".7"/>
+              <ellipse cx="77" cy="69" rx="7" ry="4" fill="#efb6af" opacity=".7"/>
+              <ellipse cx="42" cy="60" rx="3" ry="3.8" fill="#503e39"/>
+              <ellipse cx="70" cy="60" rx="3" ry="3.8" fill="#503e39"/>
+              <ellipse cx="56" cy="69" rx="3.5" ry="2.5" fill="#c58f89"/>
+              <path d="M56 72c0 5-5 7-8 3m8-3c0 5 5 7 8 3" fill="none" stroke="#8d7a70" stroke-width="2" stroke-linecap="round"/>
+              <path d="M10 92h92" stroke="#aab8a0" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="26" cy="87" rx="12" ry="8" fill="#f0e2d5" stroke="#8d7a70" stroke-width="2.5"/>
+              <ellipse cx="86" cy="87" rx="12" ry="8" fill="#f0e2d5" stroke="#8d7a70" stroke-width="2.5"/>
+            </svg>
+            <span class="neighbor-peek-hint" aria-hidden="true">Tap me</span>
+          </summary>
+          <p>Celebrating what makes Indian Hills home.</p>
+        </details>
+        <h2>Neighborhood Boundaries</h2>
+        <p>Louisiana St. (east), W. 31st St. (south), Naismith Valley Park (west), and W. 24th &amp; W. 25th St. (north).</p>
+        <details class="event-details">
+          <summary>View the neighborhood boundaries map</summary>
+          <a href="images/indian-hills-boundaries.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size neighborhood boundary map">
+            <img class="boundary-map" src="images/indian-hills-boundaries.png" alt="Neighborhood boundary map for Indian Hills in Lawrence, Kansas; select to open full size">
+          </a>
+        </details>
+      </section>
+
+      <section class="content-card" id="archive">
+        <h2>Website Archive</h2>
+        <p>Browse past neighborhood event pages and the 27th Street Safe Streets Campaign.</p>
+        <p><a class="button-link" href="archive.html">Visit the website archive</a></p>
+      </section>
+
     </main>
 
     <nav class="section-nav section-nav--footer" aria-label="Footer navigation">
       <a href="land-acknowledgment.html">Land Acknowledgment</a>
-      <a href="#boundaries">Boundaries</a>
-      <a href="#meetings">Meetings</a>
       <a href="#calendar">Calendar</a>
+      <a href="#meetings">Meetings</a>
+      <a href="#attend-online">Attend Online</a>
       <a href="#survey">Survey</a>
       <a href="#board-members">Board Members</a>
       <a href="#listserv">ListServ</a>
       <a href="#archive">Archive</a>
+      <a href="#boundaries">Boundaries</a>
     </nav>
     <p class="section-nav-hint" aria-hidden="true">Swipe to see more &rarr;</p>
 
@@ -1117,7 +1543,24 @@
       <p class="copyright">© 2026 Indian Hills Neighborhood Association</p>
     </footer>
   </div>
+  </div>
 
+  <script>
+    const headerNav = document.querySelector('.header-nav');
+    document.addEventListener('click', function (event) {
+      if (!(event.target instanceof Element)) return;
+      headerNav.querySelectorAll('details[open]').forEach(function (menu) {
+        if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+      });
+    });
+    headerNav.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      const menu = event.target.closest('details[open]');
+      if (!menu) return;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  </script>
   <script>
     (function () {
       var top = document.querySelector('.nominations-scroll-top');

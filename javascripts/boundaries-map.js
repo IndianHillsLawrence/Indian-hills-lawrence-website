@@ -7,6 +7,9 @@
   var details = mapElement.closest('details');
   var map = null;
   var streetLabels = null;
+  var activeHug = null;
+  var hugTimer = null;
+  var nextAnimal = 0;
   var lawrenceLoopUrl = 'https://www.lawrenceks.gov/City/PRC/Parks-Outdoors/Lawrence-Loop';
   var transitRoutesUrl = 'https://lawrencetransit.org/routes/';
   if (details) {
@@ -18,6 +21,7 @@
       });
       closeButtons.forEach(function (button) {
         button.addEventListener('click', function () {
+          clearHug();
           details.open = false;
           summary.focus();
         });
@@ -111,10 +115,62 @@
     return name.textContent;
   }
 
-  function enableMarkerZoom(layer, name) {
+  function clearHug() {
+    if (hugTimer !== null) window.clearTimeout(hugTimer);
+    hugTimer = null;
+    if (activeHug) activeHug.remove();
+    activeHug = null;
+  }
+
+  function hugHome(layer) {
+    clearHug();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var animals = document.querySelectorAll('.neighbor-peek .neighbor-illustration');
+    var cardAnimal = document.querySelector('#boundaries .neighbor-illustration');
+    if (!animals.length || !cardAnimal) return;
+
+    var mapRect = mapElement.getBoundingClientRect();
+    var animalRect = cardAnimal.getBoundingClientRect();
+    var point = map.latLngToContainerPoint(layer.getLatLng());
+    var originVisible = animalRect.bottom > 0 && animalRect.top < window.innerHeight;
+    var startX = originVisible ? animalRect.left + animalRect.width / 2 : mapRect.right - 45;
+    var startY = originVisible ? animalRect.top + animalRect.height / 2 : mapRect.top + 10;
+    var endX = mapRect.left + point.x;
+    var endY = mapRect.top + point.y;
+    var overlay = document.createElement('div');
+    var animal = document.createElement('div');
+    var house = document.createElement('div');
+    overlay.className = 'home-hug-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    animal.className = 'home-hug-animal';
+    animal.style.left = startX + 'px';
+    animal.style.top = startY + 'px';
+    animal.style.setProperty('--hug-dx', (endX - startX - 18) + 'px');
+    animal.style.setProperty('--hug-dy', (endY - startY) + 'px');
+    animal.appendChild(animals[nextAnimal].cloneNode(true));
+    nextAnimal = (nextAnimal + 1) % animals.length;
+    house.className = 'home-hug-house';
+    house.style.left = endX + 'px';
+    house.style.top = endY + 'px';
+    house.innerHTML = '<svg viewBox="0 0 64 64" focusable="false" aria-hidden="true">' +
+      '<path d="M7 29 32 8l25 21" fill="#b85d4d" stroke="#573d32" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M14 27v27h36V27L32 12Z" fill="#fff2cb" stroke="#573d32" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M27 54V38h10v16" fill="#af7453" stroke="#573d32" stroke-width="2"/>' +
+      '<path d="M5 38c2 12 10 15 18 11m36-11c-2 12-10 15-18 11" fill="none" stroke="#a06f57" stroke-width="5" stroke-linecap="round"/>' +
+      '</svg>';
+    overlay.appendChild(house);
+    overlay.appendChild(animal);
+    document.body.appendChild(overlay);
+    activeHug = overlay;
+    hugTimer = window.setTimeout(clearHug, 2400);
+  }
+
+  function enableMarkerZoom(layer, name, onZoom) {
     function zoomToMarker() {
       if (!layer.getPopup()) map.closePopup();
       map.setView(layer.getLatLng(), Math.max(map.getZoom(), 18), { animate: false });
+      if (onZoom) onZoom(layer);
     }
 
     layer.on('click', zoomToMarker);
@@ -201,6 +257,7 @@
       container.appendChild(heading);
 
       function selectCategory(selected) {
+        clearHug();
         map.closePopup();
         Object.keys(categoryLayers).forEach(function (category) {
           var layer = categoryLayers[category];
@@ -252,7 +309,7 @@
       var letters = document.createElement('div');
       letters.className = 'map-key-letters';
       ['P Playground; W Swings', 'G Garden; B Baseball', 'S Shelter; F Field / track',
-        'T Tennis; V Volleyball', 'U Utility'].forEach(function (line) {
+        'T Tennis; V Volleyball', 'L Little Free Library', 'U Utility'].forEach(function (line) {
         var row = document.createElement('div');
         row.textContent = line;
         letters.appendChild(row);
@@ -287,6 +344,7 @@
       minZoom: 13,
       maxZoom: 19
     });
+    map.on('movestart', clearHug);
 
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Elevation/World_Hillshade/MapServer/tile/{z}/{y}/{x}', {
       maxNativeZoom: 16,
@@ -435,7 +493,7 @@
           },
           onEachFeature: function (feature, layer) {
             var siteName = bindPublicSite(feature, layer);
-            enableMarkerZoom(layer, siteName);
+            enableMarkerZoom(layer, siteName, feature.properties.category === 'home' ? hugHome : null);
             categoryLayers[feature.properties.category].addLayer(layer);
           }
         });
@@ -452,6 +510,10 @@
           onEachFeature: function (feature, layer) {
             var name = feature.properties && feature.properties.name;
             bindPublicSite(feature, layer);
+            if (!feature.properties.publicSite && feature.properties.details) {
+              layer.bindPopup('<strong>' + escapeHtml(name) + '</strong><br>' +
+                escapeHtml(feature.properties.details), { autoPan: false });
+            }
             enableMarkerZoom(layer, name);
             categoryLayers[feature.properties.category].addLayer(layer);
             if (name) {

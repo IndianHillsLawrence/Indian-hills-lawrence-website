@@ -675,6 +675,55 @@
       font-size: 10px;
     }
 
+    .home-hug-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .home-hug-animal,
+    .home-hug-house {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      margin: -29px 0 0 -29px;
+    }
+
+    .home-hug-animal {
+      animation: home-hug-jump 2.4s ease-in-out forwards;
+    }
+
+    .home-hug-animal svg,
+    .home-hug-house svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .home-hug-house {
+      opacity: 0;
+      animation: home-hug-house 2.4s ease-in-out forwards;
+    }
+
+    @keyframes home-hug-jump {
+      0% { transform: translate(0, 0) scale(0.65); opacity: 1; }
+      38% { transform: translate(calc(var(--hug-dx) * 0.55), calc(var(--hug-dy) * 0.55 - 55px)) rotate(-12deg) scale(1); }
+      65%, 85% { transform: translate(var(--hug-dx), var(--hug-dy)) rotate(10deg) scale(0.8); opacity: 1; }
+      100% { transform: translate(var(--hug-dx), var(--hug-dy)) scale(0.8); opacity: 0; }
+    }
+
+    @keyframes home-hug-house {
+      0%, 45% { opacity: 0; transform: scale(0.6); }
+      65%, 85% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-hug-overlay { display: none; }
+    }
+
     .street-name-label {
       border: 0;
       background: transparent;
@@ -1115,6 +1164,7 @@
               <a href="#about">About the Association</a>
               <a href="#board-members">Board Members</a>
               <a href="#boundaries">Neighborhood Boundaries</a>
+              <a href="neighborhood-businesses.html">Neighborhood Businesses</a>
               <a href="land-acknowledgment.html">Land Acknowledgment</a>
               <a href="not-an-hoa.html">Not an HOA</a>
             </div>
@@ -1634,7 +1684,7 @@
             <p>The interactive map needs JavaScript. Here is the static map instead.</p>
             <img class="boundary-map" src="images/indian-hills-boundaries.svg" alt="Indian Hills neighborhood boundary with sites, transit, and pedestrian safety features">
           </noscript>
-          <p id="boundary-map-help">Use the map key to show one category or everything. Use the +/− controls, scroll wheel, or pinch to zoom. Select a heart for a close-up. Hearts for listed public sites also show their addresses. Drag to pan; street names appear as you zoom in. No resident names or residential addresses are shown. The <a href="https://www.lawrenceks.gov/City/PRC/Parks-Outdoors/Lawrence-Loop">Lawrence Loop</a> continues south beyond the map.</p>
+          <p id="boundary-map-help">Use the map key to show one category or everything. Use the +/− controls, scroll wheel, or pinch to zoom. Select a heart for a close-up; residential hearts also get a visit from a neighbor. Hearts for listed public sites also show their addresses. Drag to pan; street names appear as you zoom in. No resident names or residential addresses are shown. The <a href="https://www.lawrenceks.gov/City/PRC/Parks-Outdoors/Lawrence-Loop">Lawrence Loop</a> continues south beyond the map.</p>
           <p>Select a bus stop to see which routes serve it. Stops and route segments are based on Lawrence Transit data updated November 24, 2026. Check <a href="https://lawrencetransit.org/routes/">Lawrence Transit routes and schedules</a> for current service.</p>
           <p>Pedestrian and speed information is a City GIS snapshot from December 10, 2026 and may be incomplete or change. The school-zone extent is an approximate community report, not a verified boundary. A school zone does not automatically have a reduced speed limit. Where established, the <a href="https://www.lawrenceks.gov/City/MPO/School-Area-Traffic-Control-Crossing-Guards">City's policy</a> generally sets a 20 mph reduced limit for 45 minutes before school and 30 minutes after dismissal, unless otherwise specified. Follow posted signs and check conditions. Select a street in the speed-limit view to see its recorded limit.</p>
           <p>A guard is reported at 27th and Louisiana. Based on the City's general guidance and <a href="https://resources.finalsite.net/images/v1782767628/usd497org/yp0ngehznbmluz8wvgqr/LPS_2026-27_School_Hours.pdf">2026&ndash;27 Billy Mills school hours</a>, estimated coverage is 7:30&ndash;8:00 a.m. on school days, 3:11&ndash;3:41 p.m. Monday, Tuesday, Thursday and Friday, and 1:40&ndash;2:10 p.m. Wednesday. On half days, estimated afternoon coverage is 11:30 a.m.&ndash;noon. The City's GIS lists this location as unstaffed, so verify current staffing and times with the City; absences and schedule changes occur. See the <a href="https://www.lawrenceks.gov/City/MPO/School-Area-Traffic-Control-Crossing-Guards">City's crossing guard information</a>.</p>

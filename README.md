@@ -71,7 +71,8 @@ at its geocoded position. Its two additional City address points are hidden to a
 duplicating the park marker. The map key can show all categories or isolate one category.
 Selecting a map point zooms in on it. Public building and
 church addresses appear in the map section and on their corresponding markers; residential
-addresses are not displayed. Public addresses were checked against
+addresses are not displayed. Residential hearts also show a rotating animal hug animation;
+the animation is skipped when reduced motion is requested. Public addresses were checked against
 [Billy Mills](https://bmms.usd497.org/parents-and-students/for-parents/community/home),
 [NASS](https://www.usd497.org/parents-and-students/programs-and-services/native-american-student-services),
 [Southside](https://southsidecofc.net/map.php),
@@ -119,6 +120,27 @@ identifies Broken Arrow Park as parking for the South Lawrence Trafficway segmen
 The City's [2017 subdivision report](https://assets.lawrenceks.gov/pds/planning/bza/bzaagendaApril2017Full.pdf)
 describes an adjacent extension of Naismith Valley Park and a pedestrian connection from
 the Naismith Creek development.
+
+## Updating neighborhood businesses
+
+Edit `data/neighborhood-businesses.json` manually using information supplied by businesses
+or independently verified public sources. Check the identity, contact details, services,
+and neighborhood connection for each listing. Do not publish residential addresses or
+images without permission. Information can become outdated; the page includes a way to
+request corrections or removal.
+
+The current listings were checked against these sources: [Apogee Alpha & Omega](https://www.apogeealphaomega.com/),
+[Bracciano Pest Control](https://www.bbb.org/us/ks/lawrence/profile/pest-control/bracciano-pest-control-0714-44464),
+[Bulmer Environmental Solutions](https://www.bulmerenvironmentalsolutions.com/),
+[Charley Mattingly](https://americanfarriers.org/members/default.asp?id=56602548),
+[Complete Window & Remodeling](https://www.all-contractors.com/Complete_Window_and_Remodeling_Services_Building_and_Home_Construction_in_Lawrence_Kansas_11583),
+[Crockettcarpentry](https://www.qdexx.com/US/KS/Lawrence/Contractors/US-KS-Lawrence-Crockettcarpentry/),
+[Genuine Growth](https://genuinegrowth.org/),
+[Kaw Valley Decks](https://www.buzzfile.com/business/Kaw-Valley-Decks-785-691-6050),
+[Reiff Design](https://www.danreiffart.com/contact-8),
+[S & S Painting](https://verview.com/biz/8982401-s-s-painting-lawrence-kansas),
+and [Wildblossom](https://wildblossomschoolhouse.net/). Some contact details rely on
+directory listings and may be out of date.
 
 ## Adding notices
 

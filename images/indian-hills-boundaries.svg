@@ -1557,6 +1557,8 @@
   <use href="#map-heart" x="619.0" y="674.4" width="20" height="20" fill="#a55a0b" stroke="#ffffff"><title>Lawrence Loop access at Broken Arrow Park</title></use>
 
   <g id="site-amenity-points" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="700" text-anchor="middle">
+    <use href="#map-heart" x="503.5" y="280.8" width="16" height="16" fill="#006c73" stroke="#ffffff"><title>Little Free Library (approximate)</title></use>
+    <text x="511.5" y="291.0" fill="#ffffff">L</text>
     <use href="#map-heart" x="700.8" y="688.8" width="16" height="16" fill="#006c73" stroke="#ffffff"><title>Community garden</title></use>
     <text x="708.8" y="699.0" fill="#ffffff">G</text>
     <use href="#map-heart" x="649.8" y="611.5" width="16" height="16" fill="#006c73" stroke="#ffffff"><title>Baseball field</title></use>
@@ -1691,7 +1693,7 @@
     <text x="804" y="646" font-size="11">(Greenbelt Corridor)</text>
     <text x="780" y="690" fill="#536157" font-size="11">P Play; W Swings; G Garden</text>
     <text x="780" y="704" fill="#536157" font-size="11">B Baseball; F Field / track</text>
-    <text x="780" y="718" fill="#536157" font-size="11">T Tennis; S Shelter</text>
+    <text x="780" y="718" fill="#536157" font-size="11">T Tennis; S Shelter; L Library*</text>
     <text x="780" y="732" fill="#536157" font-size="11">V Volleyball*; U Utility</text>
     <text x="780" y="746" fill="#536157" font-size="10">* Approximate location</text>
   </g>

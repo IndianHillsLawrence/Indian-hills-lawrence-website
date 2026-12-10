@@ -32,6 +32,106 @@ test('both map close buttons close the map and restore focus', () => {
   });
 });
 
+test('residential hearts alternate animal hugs, including by keyboard, and respect reduced motion', async () => {
+  let toggle;
+  let reducedMotion = false;
+  let overlay = null;
+  let moveStart;
+  const markerLayers = {};
+  const details = {
+    open: false,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    addEventListener(type, handler) { if (type === 'toggle') toggle = handler; }
+  };
+  const mapElement = {
+    closest: () => details,
+    getBoundingClientRect: () => ({ left: 20, top: 100, right: 520 })
+  };
+  const map = {
+    attributionControl: { setPrefix() {}, addAttribution() {} },
+    fitBounds() {}, invalidateSize() {}, closePopup() {},
+    on(type, handler) { if (type === 'movestart') moveStart = handler; },
+    getZoom: () => 14,
+    setView() { if (moveStart) moveStart(); },
+    latLngToContainerPoint: () => ({ x: 200, y: 200 }),
+    hasLayer: () => false
+  };
+  const simpleLayer = { addTo() { return this; }, bringToFront() {} };
+  function node() {
+    return {
+      children: [],
+      style: { setProperty(name, value) { this[name] = value; } },
+      setAttribute() {},
+      appendChild(child) { this.children.push(child); },
+      remove() { if (overlay === this) overlay = null; }
+    };
+  }
+  const animals = ['raccoon', 'squirrel'].map((name) => ({ cloneNode: () => ({ name }) }));
+  const document = {
+    getElementById: () => mapElement,
+    querySelectorAll: () => animals,
+    querySelector: () => ({ getBoundingClientRect: () => ({ left: 50, top: 30, bottom: 80, width: 40, height: 50 }) }),
+    createElement: node,
+    body: { appendChild(child) { overlay = child; } }
+  };
+  const L = {
+    map: () => map,
+    tileLayer: () => simpleLayer,
+    control: () => ({ addTo() {} }),
+    layerGroup: () => simpleLayer,
+    featureGroup(layers) {
+      if (layers) return { getBounds: () => ({}) };
+      return { addTo() { return this; }, addLayer() {} };
+    },
+    geoJSON(data, options) {
+      if (data.features[0] && data.features[0].properties.kind === 'address-point') {
+        for (const feature of data.features) {
+          const events = {};
+          const element = {
+            setAttribute() {},
+            addEventListener(type, handler) { events[type] = handler; }
+          };
+          const layer = {
+            on(type, handler) { events[type] = handler; },
+            getElement: () => element,
+            getLatLng: () => ({}),
+            getPopup: () => null
+          };
+          markerLayers[feature.properties.category] = events;
+          options.onEachFeature(feature, layer);
+          events.add();
+        }
+      }
+      return simpleLayer;
+    }
+  };
+  const kinds = ['boundary', 'approved-boundary', 'added-boundary', 'street', 'street-label', 'facility-point', 'trail', 'trail-access', 'amenity', 'bus-route', 'bus-stop', 'crosswalk', 'schoolCrossing', 'schoolFlasher', 'beacon', 'sidewalk', 'safeRoute', 'speed', 'schoolZone'];
+  const features = kinds.map((kind) => ({ properties: { kind } })).concat(
+    ['home', 'church'].map((category) => ({ properties: { kind: 'address-point', category } }))
+  );
+  const fetch = async () => ({ ok: true, json: async () => ({ features }) });
+  const window = {
+    L, innerHeight: 800, requestAnimationFrame: (callback) => callback(),
+    matchMedia: () => ({ matches: reducedMotion }),
+    setTimeout: () => 1, clearTimeout() {}
+  };
+  vm.runInNewContext(script, { document, window, L, fetch, console });
+  details.open = true;
+  toggle();
+  await new Promise(setImmediate);
+
+  markerLayers.home.click();
+  assert.equal(overlay.children[1].children[0].name, 'raccoon');
+  markerLayers.home.keydown({ key: 'Enter', preventDefault() {}, stopPropagation() {} });
+  assert.equal(overlay.children[1].children[0].name, 'squirrel');
+  markerLayers.church.click();
+  assert.equal(overlay, null);
+  reducedMotion = true;
+  markerLayers.home.click();
+  assert.equal(overlay, null);
+});
+
 test('map key isolates each category and restores all without showing duplicate park points', async () => {
   let toggle;
   let filter;
@@ -120,8 +220,17 @@ test('Loop access is at the mapped trail from Broken Arrow Park', () => {
 test('amenity markers distinguish playgrounds, swings, courts, and facilities', () => {
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'indian-hills-map.geojson'), 'utf8'));
   const amenities = data.features.filter((feature) => feature.properties.kind === 'amenity');
+  const library = data.features.find((feature) =>
+    feature.properties.kind === 'facility-point' && feature.properties.name === 'Little Free Library');
   const sources = amenities.flatMap((feature) => feature.properties.sourceWays);
   assert.deepEqual(new Set(amenities.map((feature) => feature.properties.symbol)), new Set(['P', 'W', 'G', 'B', 'S', 'F', 'T', 'V']));
+  assert.ok(library);
+  assert.equal(library.properties.category, 'amenity');
+  assert.equal(library.properties.symbol, 'L');
+  assert.ok(library.properties.details.includes('25th and Belle Crest'));
+  const staticMap = fs.readFileSync(path.join(__dirname, '..', 'images', 'indian-hills-boundaries.svg'), 'utf8');
+  assert.match(staticMap, /<title>Little Free Library \(approximate\)<\/title>/);
+  assert.match(staticMap, /L Library\*/);
   assert.equal(amenities.filter((feature) => feature.properties.symbol === 'P').length, 3);
   assert.equal(amenities.filter((feature) => feature.properties.symbol === 'W').length, 2);
   assert.ok(amenities.find((feature) => feature.properties.symbol === 'V').properties.details.includes('unconfirmed'));

@@ -11,10 +11,17 @@ project's default Firestore database before enabling the link. These rules repla
 database's rules; review and merge them with any existing application rules first.
 
 An administrator grants access by creating a `boardMembers` document in the Firebase
-console whose document ID is the member's exact verified Google email address. Its
-contents are not used; remove the document to revoke access. Use individual accounts
-for attributable approvals, rather than a shared account. Only authorized members can
-read approvals; each can create, but not change or delete, their own approval.
+console whose document ID is the member's exact verified Google email address. Each
+document must include `role: "board"`, a stable `memberId`, and the member's `firstName`
+and `lastName`. If one member has multiple approved Google accounts, create a document
+for each email and use the same `memberId` and name on each. The approval is keyed by
+`memberId`, so those accounts share one approval. Assign member IDs administratively;
+do not ask members to choose their own IDs or names when voting. Remove an email
+document to revoke that sign-in without deleting the member's recorded approval.
+
+Before deploying the updated page and rules, populate these fields on every authorized
+`boardMembers` document; incomplete records cannot access the approval page. Only
+authorized members can read approvals, and an approval cannot be changed or deleted.
 
 Approvals apply to the specific framework revision linked on the page, not automatically
 to later edits. To request approval of a new revision, update the document link and use a

@@ -29,8 +29,8 @@ jobs:
           # Login to Heroku container registry
           echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin "$HEROKU_REGISTRY_URL"
           
-          # Build and push Docker image
-          docker build -t "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest" .
+          # Build and push Docker image with specific platform for Heroku (amd64)
+          docker build --platform linux/amd64 -t "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest" .
           docker push "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"
           
           # Release the new image using Heroku API

@@ -19,6 +19,7 @@ jobs:
           HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
           HEROKU_APP_NAME: indian-hills-board-login
           HEROKU_REGISTRY_URL: registry.heroku.com
+          DOCKER_BUILDKIT: 0
         run: |
           # Check if variables are set
           if [ -z "$HEROKU_API_KEY" ]; then
@@ -29,10 +30,12 @@ jobs:
           # Set up Docker config for Heroku registry
           echo "$HEROKU_API_KEY" | docker login --username=_ --password-stdin "$HEROKU_REGISTRY_URL"
           
-          # Build Docker image with native architecture only
-          docker build --load -t "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest" .
+          # Build and tag Docker image - using legacy Docker builder (not buildx)
+          docker build -t "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:${{ github.sha }}" .
+          docker tag "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:${{ github.sha }}" "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"
           
-          # Push Docker image
+          # Push both tags to Heroku registry
+          docker push "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:${{ github.sha }}"
           docker push "$HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest"
           
           # Release new image to Heroku using Heroku API

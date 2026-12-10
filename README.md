@@ -3,6 +3,24 @@ Website for Indian Hills Neighborhood Association Lawrence, Kansas
 Expandable sections open using their summary and close when their expanded text is clicked.
 Links, buttons, embedded content, text selection, and keyboard controls remain available.
 
+## Board approvals
+
+The board login uses Google sign-in and Cloud Firestore. Configure Firebase Authentication
+with Google sign-in and authorize the website domain. Publish `firestore.rules` to the
+project's default Firestore database before enabling the link. These rules replace the
+database's rules; review and merge them with any existing application rules first.
+
+An administrator grants access by creating a `boardMembers` document in the Firebase
+console whose document ID is the member's exact verified Google email address. Its
+contents are not used; remove the document to revoke access. Use individual accounts
+for attributable approvals, rather than a shared account. Only authorized members can
+read approvals; each can create, but not change or delete, their own approval.
+
+Approvals apply to the specific framework revision linked on the page, not automatically
+to later edits. To request approval of a new revision, update the document link and use a
+new version identifier in both `javascripts/board-approval.js` and `firestore.rules`.
+The previous prototype's browser-local approvals are not imported.
+
 ## Website search
 
 Search runs in the browser against the public `search-index.json`. Use a local HTTP server

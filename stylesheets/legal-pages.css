@@ -476,6 +476,24 @@ a:focus-visible {
   font-size: 0.92rem;
 }
 
+.bylaws-toc {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--ihna-border);
+  border-radius: 12px;
+  background: rgba(244, 242, 235, 0.8);
+}
+
+.bylaws-toc h2 {
+  margin-top: 0;
+}
+
+.bylaws-toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.25rem 1.5rem;
+}
+
 @media (max-width: 600px) {
   .legal-wrapper {
     padding: 18px 14px 28px;

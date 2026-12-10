@@ -12,16 +12,21 @@ database's rules; review and merge them with any existing application rules firs
 
 An administrator grants access by creating a `boardMembers` document in the Firebase
 console whose document ID is the member's exact verified Google email address. Each
-document must include `role: "board"`, a stable `memberId`, and the member's `firstName`
-and `lastName`. If one member has multiple approved Google accounts, create a document
-for each email and use the same `memberId` and name on each. The approval is keyed by
-`memberId`, so those accounts share one approval. Assign member IDs administratively;
-do not ask members to choose their own IDs or names when voting. Remove an email
-document to revoke that sign-in without deleting the member's recorded approval.
+document must include `role: "board"`, `status: "active"` or `"inactive"`, the member's
+`title`, a stable `memberId`, and the member's `firstName` and `lastName`. Only active
+members can access approvals. If one member has multiple approved Google accounts,
+create a document for each email and use the same `memberId`, name, title, and status on
+each. The approval is keyed by `memberId`, so those accounts share one approval. Assign
+member IDs administratively; do not ask members to choose their own IDs or names when
+voting. Remove an email document to revoke that sign-in without deleting the member's
+recorded approval. Approval entries retain the member's title and active status at the
+time of approval.
 
 Before deploying the updated page and rules, populate these fields on every authorized
-`boardMembers` document; incomplete records cannot access the approval page. Only
-authorized members can read approvals, and an approval cannot be changed or deleted.
+`boardMembers` document; incomplete or inactive records cannot access the approval
+page. Review and migrate any existing approvals keyed by Google UID before enabling the
+member-ID-based scheme. Only active authorized members can read approvals, and an
+approval cannot be changed or deleted.
 
 Approvals apply to the specific framework revision linked on the page, not automatically
 to later edits. To request approval of a new revision, update the document link and use a

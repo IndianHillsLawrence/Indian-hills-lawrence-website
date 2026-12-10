@@ -1,0 +1,33 @@
+name: Deploy to Heroku
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and push to Heroku
+        env:
+          HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+          HEROKU_APP_NAME: indian-hills-board-login
+          HEROKU_REGISTRY_URL: registry.heroku.com
+        run: |
+          # Install Heroku CLI
+          curl https://cli-assets.heroku.com/install.sh | sh
+          
+          # Login to Heroku container registry
+          echo $HEROKU_API_KEY | docker login --username=_ --password-stdin $HEROKU_REGISTRY_URL
+          
+          # Build and push Docker image
+          docker build -t $HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest .
+          docker push $HEROKU_REGISTRY_URL/$HEROKU_APP_NAME/web:latest
+          
+          # Release the new image
+          /app/.heroku/bin/heroku container:release web -a $HEROKU_APP_NAME --exit-code
